@@ -2,6 +2,10 @@
 
 **HyenaDNA** is a genomic foundation model that processes ultra-long DNA sequences at single-nucleotide resolution using subquadratic long convolutions via FFT.
 
+!!! info "Paper & parity"
+    **Paper:** Nguyen et al., "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution", *NeurIPS* 2023.  
+    **Parity:** tested in CI against the official Hugging Face implementation: pretrained logits within `1e-4`.
+
 ## Overview
 
 - **Tokenization**: Pure character-level single-nucleotide resolution (`A`, `C`, `G`, `T`, `N`).
@@ -54,3 +58,10 @@ classifier = HyenaDNAForSequenceClassification(config, num_labels=2)
 preds = classifier(batch["input_ids"])["logits"]
 ```
 
+---
+
+## Next steps
+
+- Run this page as a notebook with the **Open in Colab** button at the top.
+- Compare against k-mer representations with [DNABERT](dnabert.md).
+- Found a mismatch with the reference model? [Report it](https://github.com/anas-rz/keras-bio/issues): parity bugs get priority.

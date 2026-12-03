@@ -173,3 +173,32 @@ code, kbd, pre {
   font-weight: 600;
 }
 
+
+/* Headline stats strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.stat-strip > div {
+  padding: 0.9rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.stat-strip strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--md-accent-fg-color);
+  line-height: 1.2;
+}
+
+.stat-strip span {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}

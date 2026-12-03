@@ -2,6 +2,10 @@
 
 **ESM-2** (Meta AI) is a state-of-the-art protein language model trained across millions of natural evolutionary protein sequences using masked language modeling.
 
+!!! info "Paper & parity"
+    **Paper:** Lin et al., "Evolutionary-scale prediction of atomic-level protein structure with a language model", *Science* 2023.  
+    **Parity:** tested in CI against the official Hugging Face implementation: hidden states and contact maps within `1e-4`, MLM logits within `5e-4`.
+
 ## Overview
 
 - **Architecture**: Bidirectional Transformer Encoder with Rotary Position Embeddings (RoPE) and learned residue-residue contact prediction heads using Average Product Correction (APC).
@@ -58,3 +62,10 @@ mlm_model = ESM2ForMaskedLM(config)
 logits = mlm_model(batch["input_ids"])["logits"]
 ```
 
+---
+
+## Next steps
+
+- Run this page as a notebook with the **Open in Colab** button at the top.
+- Fold a structure with [ESMFold](../structure/esmfold.md), which uses ESM-2 as its backbone.
+- Found a mismatch with the reference model? [Report it](https://github.com/anas-rz/keras-bio/issues): parity bugs get priority.

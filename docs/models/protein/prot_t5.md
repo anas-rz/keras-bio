@@ -2,6 +2,10 @@
 
 **ProtT5** (Rostlab) is a sequence-to-sequence foundation model trained on the BFD (Big Fantastic Database) and UniRef50 protein sequence databases using the T5 encoder-decoder architecture.
 
+!!! info "Paper & parity"
+    **Paper:** Elnaggar et al., "ProtTrans: Toward Understanding the Language of Life Through Self-Supervised Learning", *IEEE TPAMI* 2021.  
+    **Parity:** tested in CI against the official Hugging Face implementation: encoder hidden states and full-model logits within `1e-4`.
+
 ## Overview
 
 - **Architecture**: T5 Transformer with relative attention bias buckets, RMS LayerNorm, and gated/ungated feed-forward networks.
@@ -63,3 +67,10 @@ tagger = ProtT5ForTokenClassification(config, num_classes=8)
 per_residue_logits = tagger(batch["input_ids"], attention_mask=batch["attention_mask"])
 ```
 
+---
+
+## Next steps
+
+- Run this page as a notebook with the **Open in Colab** button at the top.
+- Compare embeddings with [ESM-2](esm2.md), or move them between backends with the [Multi-Backend Guide](../../getting-started/backends.md).
+- Found a mismatch with the reference model? [Report it](https://github.com/anas-rz/keras-bio/issues): parity bugs get priority.

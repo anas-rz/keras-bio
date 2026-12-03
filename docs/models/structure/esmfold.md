@@ -2,6 +2,10 @@
 
 **ESMFold** (Meta AI) predicts full 3D atomic protein structures directly from primary amino acid sequence strings in seconds, bypassing the need for computationally heavy multiple sequence alignments (MSAs).
 
+!!! info "Paper & parity"
+    **Paper:** Lin et al., "Evolutionary-scale prediction of atomic-level protein structure with a language model", *Science* 2023.  
+    **Parity:** tested in CI against the official Hugging Face implementation: pLDDT and pTM within `1e-4`, distogram logits within `1e-3`, atom positions within `0.15 Å`.
+
 ## Architecture & Components
 
 1. **ESM-2 Language Model Backbone**: Computes evolutionary representations across all Transformer layers.
@@ -65,3 +69,10 @@ print("Distogram logits:", outputs["distogram_logits"].shape)  # [1, 4, 4, 64]
 print("Atomic coordinates:", outputs["positions"].shape)       # [1, num_blocks, 4, 14, 3]
 ```
 
+---
+
+## Next steps
+
+- Run this page as a notebook with the **Open in Colab** button at the top.
+- Export and inspect your structures with the [PDB Structure Export guide](../../guides/structure_pdb.md).
+- Found a mismatch with the reference model? [Report it](https://github.com/anas-rz/keras-bio/issues): parity bugs get priority.

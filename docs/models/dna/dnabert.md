@@ -2,6 +2,10 @@
 
 **DNABERT** is a foundation model tailored for genomic DNA sequences that uses overlapping $k$-mer tokenization and bidirectional Transformer encoders.
 
+!!! info "Paper & parity"
+    **Paper:** Ji et al., "DNABERT: pre-trained Bidirectional Encoder Representations from Transformers model for DNA-language in genome", *Bioinformatics* 2021.  
+    **Parity:** tested in CI against the official Hugging Face implementation: hidden states and pooler output within `1e-4`, MLM logits within `5e-4`.
+
 ## Overview
 
 - **Tokenization**: Overlapping $k$-mers ($k=3, 4, 5, 6$) translating nucleotide strings (e.g. `ATCG...`) into $k$-mer tokens.
@@ -48,3 +52,10 @@ classifier = DNABERTForSequenceClassification(config, num_labels=2)
 logits = classifier(batch["input_ids"], attention_mask=batch["attention_mask"])
 ```
 
+---
+
+## Next steps
+
+- Run this page as a notebook with the **Open in Colab** button at the top.
+- Need longer context at single-nucleotide resolution? Try [HyenaDNA](hyenadna.md).
+- Found a mismatch with the reference model? [Report it](https://github.com/anas-rz/keras-bio/issues): parity bugs get priority.
