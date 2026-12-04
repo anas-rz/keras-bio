@@ -1,5 +1,6 @@
 site_name: keras-bio
 site_description: Multi-Backend Biological Sequence and Structure Foundation Models in Keras 3
+site_url: https://anas-rz.github.io/keras-bio/
 site_author: keras-bio contributors
 repo_name: anas-rz/keras-bio
 repo_url: https://github.com/anas-rz/keras-bio
