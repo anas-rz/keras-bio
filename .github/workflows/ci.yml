@@ -89,4 +89,5 @@ jobs:
           python examples/dnabert_quickstart.py
           python examples/hyenadna_quickstart.py
           python examples/esmfold_quickstart.py
+          python examples/protein_mpnn_quickstart.py
 
