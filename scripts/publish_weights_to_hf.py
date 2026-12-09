@@ -383,7 +383,7 @@ def main() -> int:
             print(f"  Converting from upstream: {info['upstream']} ...")
             model = _load_upstream_model(preset)
 
-            with tempfile.TemporaryDirectory() as tmpdir:
+            with tempfile.TemporaryDirectory(prefix=f"kb_export_{preset}_") as tmpdir:
                 save_pretrained(
                     model,
                     tmpdir,
@@ -398,23 +398,36 @@ def main() -> int:
                 _verify_roundtrip(model, tmpdir)
                 size_mb = os.path.getsize(os.path.join(tmpdir, "model.weights.h5")) / (1024 * 1024)
 
+                # Free model RAM & temporary upstream cache BEFORE uploading
+                del model
+                model = None
+                gc.collect()
+                if args._worker and os.environ.get("HF_HUB_CACHE", "").startswith(
+                    tempfile.gettempdir()
+                ):
+                    shutil.rmtree(os.environ["HF_HUB_CACHE"], ignore_errors=True)
+
                 if args.dry_run:
                     dt = time.time() - t0
                     print(f"  [DRY-RUN] Ready ({size_mb:.2f} MB, {dt:.1f}s)")
                     results.append((preset, repo_id, f"DRY-RUN ({size_mb:.1f} MB)"))
                 else:
-                    url = push_to_hub(
-                        model,
-                        repo_id,
+                    from huggingface_hub import HfApi
+
+                    api = HfApi(token=args.token)
+                    api.create_repo(
+                        repo_id=repo_id,
+                        repo_type="model",
                         private=args.private,
-                        token=args.token,
-                        license_name=info["license"],
-                        description=(
-                            f"{info['description']} Converted from `{info['upstream']}` "
-                            "to native multi-backend Keras 3 (TensorFlow, PyTorch, JAX)."
-                        ),
-                        extra_metadata={"preset": preset, "upstream_source": info["upstream"]},
+                        exist_ok=True,
                     )
+                    api.upload_folder(
+                        folder_path=tmpdir,
+                        repo_id=repo_id,
+                        repo_type="model",
+                        commit_message=f"Upload keras-bio native weights ({preset})",
+                    )
+                    url = f"https://huggingface.co/{repo_id}"
                     dt = time.time() - t0
                     print(f"  [UPLOADED] {url} ({size_mb:.2f} MB, {dt:.1f}s)")
                     results.append((preset, repo_id, f"UPLOADED ({size_mb:.1f} MB)"))
