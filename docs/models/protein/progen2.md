@@ -7,6 +7,17 @@
 - **Architecture**: Parallel attention + MLP Transformer blocks, partial RoPE (`rotary_dim`), `gelu_new` activation, and 32-token character vocabulary with N-to-C (`1`) and C-to-N (`2`) terminus markers.
 - **Presets**: `progen2_small` (151M), `progen2_medium` (764M), `progen2_base`, `progen2_large` (2.7B), `progen2_xlarge` (6.4B), `progen2_tiny`.
 - **Module**: `keras_bio.protein.progen2`
+- **Native Hub Pretrained**: `ProGen2ForCausalLM(pretrained=True)` (`anasrz/keras-bio-progen2-small`, `progen2_medium`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    P["N-Term Prompt<br/>'1MKT...'"] --> TOK["ProGen2Tokenizer<br/>32-Token AA Vocab"]
+    TOK --> BLK["N× Parallel GPT-J Blocks<br/>LayerNorm → [Causal Attn (Partial RoPE) + MLP]"]
+    BLK --> HEAD["Final LayerNorm → LM Head"]
+    HEAD --> OUT["Autoregressive Next-AA Sampling<br/>(Top-p / Temp) &amp; Perplexity Scoring"]
+```
 
 ---
 

@@ -7,6 +7,18 @@
 - **`enable_lora` / `merge_lora`** — parameter-efficient fine-tuning on TensorFlow, PyTorch, and JAX via Keras 3 native LoRA.
 - **`push_to_hub`** — publish your own fine-tuned models or tiny LoRA adapters (`adapter_only=True`) directly to your Hugging Face account with an auto-generated model card.
 
+## Interactive Workflow: Pull → LoRA Fine-Tune → Push to Your Hub
+
+```mermaid
+flowchart LR
+    HUB["Keras-Bio Hub<br/>anasrz/keras-bio-*<br/>(Native .weights.h5)"] -->|pretrained=True| BASE["Frozen Base Model<br/>(TF · PyTorch · JAX)"]
+    BASE -->|enable_lora| LORA["Trainable LoRA A/B<br/>+ Task Head (&lt;1% Params)"]
+    LORA -->|model.fit| FIT["Fine-Tuned Weights"]
+    FIT -->|push_to_hub adapter_only=True| USER_A["Your HF Repo (~2 MB)<br/>adapter.weights.h5"]
+    FIT -->|merge_lora + push_to_hub| USER_F["Your HF Repo (Standalone)<br/>model.weights.h5"]
+    USER_A & USER_F -->|keras_bio.pull| TEAM["1-Line Load by Anyone"]
+```
+
 ---
 
 ## 1. Pulling Pretrained Models Directly from Hub

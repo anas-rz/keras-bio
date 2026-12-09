@@ -14,6 +14,18 @@
 - **Binned Expression Tokenization (`ScGPTTokenizer`)**: Library-size normalizes (`1e4`), applies `log1p`, quantile-bins non-zero expression values into `n_bins=51` bins (`0..50`, `mask=-1`, `pad=-2`), and prepends `<cls>`.
 - **Models**: `ScGPTModel` (with `.embed_cells(...)` and optional `ScGPTBatchEncoder`), `ScGPTForExpressionPrediction` (`ExprDecoder` + optional `zero_probs` + `MVCDecoder` + `.impute_masked_expression(...)`), and `ScGPTForCellClassification` (`ClsDecoder`).
 - **Module**: `keras_bio.singlecell.scgpt`
+- **Native Hub Pretrained**: `ScGPTForExpressionPrediction(pretrained=True)` (`anasrz/keras-bio-scgpt-human`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    CNT["scRNA-seq Counts"] --> BIN["log1p + Quantile Binning<br/>(51 Expression Bins + &lt;cls&gt;)"]
+    BIN --> SUM["Gene ID Embedding +<br/>Continuous Value Encoder<br/>(+ Optional Batch Embedding)"]
+    SUM --> TR["12× Transformer Encoder<br/>(512d · 60,697 Genes)"]
+    TR --> EDEC["ExprDecoder + MVCDecoder<br/>(Masked Expression Imputation)"]
+    TR --> CDEC["ClsDecoder<br/>(Cell-Type Classification)"]
+```
 
 ---
 

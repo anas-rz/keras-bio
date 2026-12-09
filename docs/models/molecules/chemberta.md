@@ -17,6 +17,18 @@
   - `mode="bpe"`: pure-Python byte-level BPE matching `seyonec/ChemBERTa-zinc-base-v1`.
 - **Models**: `ChemBERTaModel`, `ChemBERTaForMaskedLM`, `ChemBERTaForSequenceClassification`, and `ChemBERTaForMultiTaskRegression`.
 - **Module**: `keras_bio.molecules.chemberta`
+- **Native Hub Pretrained**: `ChemBERTaForMaskedLM(pretrained=True)` (`anasrz/keras-bio-chemberta-77m-mlm`), `ChemBERTaForMultiTaskRegression(pretrained=True)` (`chemberta_77m_mtr`), `chemberta_zinc_base_v1`
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    SM["SMILES String<br/>'CC(=O)Oc1ccccc1C(=O)O'"] --> TOK["ChemBERTaTokenizer<br/>Regex / HF-Compat / Byte-BPE"]
+    TOK --> ROB["RoBERTa Transformer Encoder<br/>Multi-Head Attention + GELU FFN"]
+    ROB --> H1["MLM Head<br/>(SMILES Infilling)"]
+    ROB --> H2["199-Task MTR Head<br/>(Physicochemical Properties)"]
+    ROB --> H3["ADMET Classifier + LoRA"]
+```
 
 ---
 

@@ -8,6 +8,16 @@
     - `SchNetModel`: verified **$E(3)$-invariant** continuous-filter convolutions with Behler-Parrinello cosine cutoff.
     - `MPNNModel`: edge-conditioned 2D graph encoder operating directly on SMILES without requiring RDKit.
 
+## Interactive Workflow: 3D/2D GNNs &amp; Drug Discovery DBTL
+
+```mermaid
+flowchart LR
+    IN["SMILES · V2000 SDF · XYZ"] --> FEAT["Zero-Dep Featurizer<br/>Atom Z · Bonds · 3D Coords"]
+    FEAT --> GNN["3D/2D Graph Encoders<br/>EGNN (E(3)-Equivariant)<br/>SchNet (Continuous Filter) · MPNN"]
+    GNN --> MC["MedChem Screening<br/>QED · Lipinski Ro5 · PAINS"]
+    MC --> DBTL["DrugDiscoveryCampaign<br/>Ensemble Surrogate → Pareto +<br/>Tanimoto Diverse Lead Library"]
+```
+
 ---
 
 ## 3D Equivariant & 2D Graph Models

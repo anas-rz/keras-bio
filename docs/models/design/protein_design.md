@@ -11,6 +11,21 @@
 5. **Forward-Folding Validation & Ranking** (`keras_bio.design.validation`, `keras_bio.design.scoring`): `validate_designed_sequences`, `validate_complex_binders`, `compute_esm2_pll`, `score_mutations_esm2`, `filter_developability`, and `select_diverse_candidates`.
 6. **Unified Orchestrator** (`keras_bio.design.pipeline`): `ProteinDesignPipeline` + `PipelineConfig`.
 
+## Interactive Workflow: De Novo, Ligand-Aware &amp; DBTL Protein Design
+
+```mermaid
+flowchart TB
+    START{"Design Mode"} -->|De Novo / Scaffolding| DIFF["SE(3) Frame Diffusion<br/>Generate Novel 3D Backbones"]
+    START -->|Fixed Enzyme / Complex| IO["Zero-Dep mmCIF / PDB Parser<br/>Backbone + HETATM Ligands/Metals"]
+
+    DIFF --> IF["Inverse Folding<br/>ProteinMPNN · LigandMPNN<br/>(Periodic Table + Spherical Frame Features)"]
+    IO --> IF
+
+    IF --> SCORE["Developability &amp; Fitness Scoring<br/>ESM-2 PLL · ProGen2 · Liability Scanner"]
+    SCORE --> FOLD["Forward Folding Validation<br/>ESMFold → scRMSD · pLDDT · iPAE"]
+    FOLD --> DBTL["Closed-Loop DBTL Campaign<br/>Ensemble Surrogate → Pareto Diversity → DNA Oligos"]
+```
+
 ---
 
 ## Unified Pipeline Orchestrator

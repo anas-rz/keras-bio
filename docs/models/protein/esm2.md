@@ -17,6 +17,20 @@
   - `esm2_t36_3B_UR50D` (36 layers, 2560 dim)
   - `esm2_t48_15B_UR50D` (48 layers, 5120 dim)
 - **Module**: `keras_bio.protein.esm2`
+- **Native Hub Pretrained**: `ESM2ForMaskedLM(pretrained=True)` (`anasrz/keras-bio-esm2-t6-8m`, `esm2_t12_35m`, `esm2_t30_150m`, `esm2_t33_650m`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    SEQ["Amino Acid Sequence<br/>'MKTVRQ...'"] --> TOK["ESMTokenizer<br/>&lt;cls&gt; ... &lt;eos&gt;"]
+    TOK --> EMB["Token Embedding"]
+    EMB --> LAYERS["N× Pre-LN Transformer Layers<br/>Multi-Head Attention + RoPE"]
+    LAYERS --> LN["Final LayerNorm"]
+    LN --> H1["LM Head (MLM / Zero-Shot PLL)"]
+    LN --> H2["Contact Head (Attention Maps + APC)"]
+    LN --> H3["Sequence / Token Classifier + LoRA"]
+```
 
 ---
 

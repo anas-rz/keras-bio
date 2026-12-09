@@ -1,171 +1,221 @@
 <div class="hero-container">
   <div class="hero-title">Keras-Bio</div>
   <div class="hero-subtitle">
-    Fold proteins, embed genomes, and fine-tune biological foundation models in a few lines of Keras,
-    on <strong>JAX</strong>, <strong>PyTorch</strong>, or <strong>TensorFlow</strong>.
-    Numerically tested against the original models.
+    The unified, multi-backend operating system for <strong>BioML &amp; Protein AI</strong>.<br>
+    Design enzymes, fold 3D structures, screen drug candidates, embed 1M-bp genomes, and model single-cell perturbations — with <strong>one clean Keras 3 API</strong> running on <strong>JAX, PyTorch, or TensorFlow</strong>.
   </div>
   <div class="hero-buttons">
-    <a href="getting-started/installation/" class="btn-primary">Get your first result in 60s</a>
-    <a href="https://colab.research.google.com/github/anas-rz/keras-bio/blob/main/notebooks/index.ipynb" class="btn-secondary">Try it free in Colab</a>
-    <a href="https://github.com/anas-rz/keras-bio" class="btn-secondary">GitHub</a>
+    <a href="tracks/beginner/" class="btn-primary">Start Beginner Track (60s)</a>
+    <a href="applications/" class="btn-secondary">Explore Applications</a>
+    <a href="comparison/" class="btn-secondary">Compare vs. Industry</a>
+    <a href="https://huggingface.co/anasrz" class="btn-secondary">Live Pretrained Hub</a>
   </div>
 </div>
 
 <div class="stat-strip">
-  <div><strong>5</strong><span>model families</span></div>
-  <div><strong>20+</strong><span>presets &amp; checkpoints</span></div>
-  <div><strong>3</strong><span>backends, one API</span></div>
-  <div><strong>119</strong><span>tests in CI</span></div>
+  <div><strong>14</strong><span>model families (37 classes)</span></div>
+  <div><strong>21+</strong><span>native HF weights live</span></div>
+  <div><strong>&lt; 1e-4</strong><span>verified PyTorch parity</span></div>
+  <div><strong>3</strong><span>backends, zero lock-in</span></div>
+  <div><strong>0</strong><span>mandatory CUDA/PyTorch deps</span></div>
 </div>
 
-## The problem Keras-Bio solves
+---
 
-The best biological foundation models were each released in a single framework with its own conventions. ESM-2 and ESMFold come in one codebase, ProtT5 in another, and DNABERT and HyenaDNA in others again. Combining them usually means juggling separate repos, conflicting dependencies, and lock-in to one backend.
+## Why BioML Teams Switch to Keras-Bio
 
-**Keras-Bio puts all of them behind one consistent Keras 3 API**, so you write your code once and run it on the backend you already use.
+If you have ever tried combining **ESM-2**, **LigandMPNN**, **ESMFold**, **ChemBERTa**, **HyenaDNA**, and **scGPT** in one research workflow, you already know the hidden tax of modern computational biology:
+
+- **6 separate GitHub repos** with incompatible PyTorch, CUDA, Triton, FlashAttention, and NumPy pins.
+- **Hours wasted converting weights** or debugging subtle numerical drift when moving models into production.
+- **Complete framework lock-in** — your training code on PyTorch won't run on JAX TPUs or TensorFlow serving pipelines.
+- **No path from model inference to wet-lab decisions** — you still have to hand-roll mmCIF/SDF parsers, LoRA fine-tuning, developability filters, surrogate ensembles, and Pareto lead selection.
+
+<div class="value-box">
+<strong>The Keras-Bio Value Equation</strong><br><br>
+Every design choice in <code>keras-bio</code> maximizes your scientific outcome while crushing setup time and engineering friction to zero:
+<ul>
+  <li><strong>Dream Outcome:</strong> One cohesive multi-modal BioML stack spanning <strong>Proteins → DNA → 3D Structure → Enzyme/Ligand Design → Small Molecules → Single-Cell Omics</strong>, complete with closed-loop DBTL optimization.</li>
+  <li><strong>Verified Certainty (Authority &amp; Proof):</strong> Every ported architecture is numerically tested in CI against the original peer-reviewed weights from <em>Meta AI, Baker Lab/IPD, Rostlab, IBM Research, DeepChem, Broad/Harvard, and Stanford</em> — down to <code>1.36e-5</code> on real RCSB crystal structures and <code>0.9976</code> PBMC clustering cosine similarity.</li>
+  <li><strong>Zero Time Delay:</strong> Native backend-agnostic Keras 3 weights are already hosted at <code>huggingface.co/anasrz/keras-bio-*</code>. Pass <code>pretrained=True</code> and get real predictions in <strong>3 lines of code</strong>.</li>
+  <li><strong>Zero Effort &amp; Zero Lock-In:</strong> Pure <code>keras</code> + <code>numpy</code> core. Built-in <code>enable_lora()</code>, <code>push_to_hub()</code>, PDB/mmCIF/SDF/XYZ I/O, and runnable Colab notebooks on every page — switch between <strong>JAX, PyTorch, and TensorFlow</strong> with one env variable.</li>
+</ul>
+</div>
+
+---
+
+## Interactive Architecture: The Full BioML Stack
+
+```mermaid
+flowchart TB
+    subgraph INPUTS["Biological Modalities (Zero-Dep Parsers)"]
+        P_IN["Protein Sequences<br/>FASTA / AA Strings"]
+        S_IN["3D Structures &amp; Ligands<br/>PDB / mmCIF + HETATM"]
+        D_IN["Genomic DNA<br/>Up to 1M bp"]
+        M_IN["Small Molecules &amp; Drugs<br/>SMILES / SDF / XYZ"]
+        C_IN["Single-Cell Omics<br/>Count Matrices / Rank Tokens"]
+    end
+
+    subgraph MODELS["14 Foundation Model Families (One Keras 3 API)"]
+        P_MOD["ESM-2 · ProtT5 · ProGen2"]
+        S_MOD["ESMFold · SE(3) FrameDiff<br/>ProteinMPNN · LigandMPNN"]
+        D_MOD["DNABERT · HyenaDNA"]
+        M_MOD["ChemBERTa · MolFormer<br/>EGNN · SchNet · MPNN"]
+        C_MOD["Geneformer · scGPT"]
+    end
+
+    subgraph ADAPT["Hub, LoRA &amp; Closed-Loop Engineering"]
+        HUB["Keras-Bio Hub (anasrz/keras-bio-*)<br/>pretrained=True · pull() · push_to_hub()"]
+        LORA["Native Multi-Backend LoRA<br/>enable_lora() · merge_lora()"]
+        DBTL["Closed-Loop DBTL Campaigns<br/>Ensemble Surrogates · Pareto Lead Selection"]
+    end
+
+    subgraph BACKENDS["Write Once, Run Everywhere"]
+        B1["JAX / XLA / TPU"]
+        B2["PyTorch / CUDA"]
+        B3["TensorFlow / Serving"]
+    end
+
+    P_IN --> P_MOD
+    S_IN --> S_MOD
+    D_IN --> D_MOD
+    M_IN --> M_MOD
+    C_IN --> C_MOD
+
+    P_MOD & S_MOD & D_MOD & M_MOD & C_MOD --> HUB
+    HUB --> LORA --> DBTL
+    DBTL --> B1 & B2 & B3
+```
+
+---
+
+## Your First Biological Result in 3 Lines (< 60 Seconds)
+
+No PyTorch conversion scripts. No broken custom CUDA ops. Pick your modality and run immediately on **JAX, PyTorch, or TensorFlow**:
+
+=== "Enzyme & Ligand Design (LigandMPNN + mmCIF)"
+
+    ```python
+    from keras_bio.design.ligand_mpnn import LigandMPNNModel
+
+    # Pulls native Keras 3 weights directly from anasrz/keras-bio-ligandmpnn-v-32-010-25
+    model = LigandMPNNModel(pretrained=True)
+
+    # Auto-extracts protein chains AND catalytic metals/substrates (ZN, ATP, JZ4) from .cif or .pdb
+    result = model.design_from_structure("3HTB.cif", num_samples=4, temperature=0.1)
+    print("Ligands:", result["ligand_res_names"], "| Best recovery:", f"{max(result['sequence_recovery']):.1%}")
+    ```
+
+=== "Protein LoRA Fine-Tuning & Push to Hub (ESM-2)"
+
+    ```python
+    from keras_bio.protein.esm2 import ESM2ForSequenceClassification
+
+    # Pulls pretrained ESM-2 backbone from anasrz/keras-bio-esm2-t6-8m + fresh 2-class head
+    model = ESM2ForSequenceClassification(num_labels=2, pretrained=True)
+    model.enable_lora(rank=8, alpha=16, target_modules="attention", modules_to_save=("classifier",))
+    # ... train with standard model.fit(...) on TF, PyTorch, or JAX ...
+    model.push_to_hub("your-username/esm2-thermostability-lora", adapter_only=True)
+    ```
+
+=== "Small-Molecule Property Prediction (ChemBERTa / MolFormer)"
+
+    ```python
+    from keras_bio.molecules.chemberta import ChemBERTaForMultiTaskRegression, ChemBERTaTokenizer
+
+    model = ChemBERTaForMultiTaskRegression(pretrained=True)  # anasrz/keras-bio-chemberta-77m-mtr
+    tok = ChemBERTaTokenizer()
+    preds = model(tok(["CC(=O)Oc1ccccc1C(=O)O", "Cn1cnc2c1c(=O)n(C)c(=O)n2C"]), training=False)
+    print("200 molecular property predictions shape:", preds["predictions"].shape)
+    ```
+
+=== "Single-Cell Perturbation & Embeddings (scGPT / Geneformer)"
+
+    ```python
+    from keras_bio.singlecell.scgpt import ScGPTForExpressionPrediction
+
+    # Pulls 51M-param whole-human scGPT weights directly from anasrz/keras-bio-scgpt-human
+    model = ScGPTForExpressionPrediction(pretrained=True)
+    ```
+
+=== "1M-bp Genomics (HyenaDNA)"
+
+    ```python
+    from keras_bio.dna.hyena import HyenaDNAModel, HyenaDNATokenizer
+
+    model = HyenaDNAModel(pretrained=True)  # anasrz/keras-bio-hyenadna-tiny-1k
+    embeddings = model.embed(["ACGTACGT" * 64], tokenizer=HyenaDNATokenizer(), pool="mean")
+    ```
+
+---
+
+## Choose Your Learning Track (Start to Finish)
+
+Whether you are writing your first biological ML script today or deploying closed-loop wet-lab campaigns across a 10-scientist biopharma team, follow the track built for your level:
 
 <div class="grid-cards">
   <div class="card">
-    <h3><span>🧬</span> DNA & Genomics</h3>
-    <p>Single-nucleotide-resolution embeddings over contexts of up to <strong>1M bp</strong> with <strong>HyenaDNA</strong>, plus k-mer representations for promoters, splice sites, and TF binding with <strong>DNABERT</strong>.</p>
+    <span class="track-badge track-beginner">Beginner Track</span>
+    <h3>0 → First BioML Results</h3>
+    <p>New to biological AI? Learn how proteins, DNA, molecules, and structures become tensors, install <code>keras-bio</code>, and run 4 real models in under 10 minutes.</p>
+    <p style="margin-top:0.75rem"><a href="tracks/beginner/"><strong>Start Beginner Track →</strong></a></p>
   </div>
   <div class="card">
-    <h3><span>🧪</span> Protein Sequences</h3>
-    <p>Per-protein and per-residue embeddings, contact maps, and fine-tuning heads with <strong>ESM-2</strong> (8M → 15B) and <strong>ProtT5</strong>.</p>
+    <span class="track-badge track-intermediate">Intermediate Track</span>
+    <h3>LoRA, Hub &amp; Structure Design</h3>
+    <p>Fine-tune pretrained protein, DNA, drug, and single-cell models with multi-backend LoRA, share 2 MB adapters on Hugging Face, and design enzymes with LigandMPNN on real mmCIF crystal structures.</p>
+    <p style="margin-top:0.75rem"><a href="tracks/intermediate/"><strong>Start Intermediate Track →</strong></a></p>
   </div>
   <div class="card">
-    <h3><span>📐</span> 3D Protein Folding</h3>
-    <p>Sequence to 3D atomic coordinates with <strong>ESMFold</strong>, no MSAs needed. pLDDT/pTM confidence and a PDB file in one call.</p>
-  </div>
-  <div class="card">
-    <h3><span>⚡</span> Zero Lock-In</h3>
-    <p>Run on <strong>JAX</strong> (TPU/XLA), <strong>PyTorch</strong> (CUDA), or <strong>TensorFlow</strong> (Serving/TFLite), switched with a single environment variable.</p>
+    <span class="track-badge track-expert">Expert Track</span>
+    <h3>Closed-Loop DBTL &amp; Custom BioML</h3>
+    <p>Run Cradle-style multi-round enzyme/antibody campaigns, 3D E(3)-equivariant molecular GNNs + drug discovery DBTL, multi-backend XLA/JAX scaling, and custom PyTorch weight porting.</p>
+    <p style="margin-top:0.75rem"><a href="tracks/expert/"><strong>Start Expert Track →</strong></a></p>
   </div>
 </div>
 
 ---
 
-## Rapid Demonstration
+## The Complete Stack: Everything Included (Apache-2.0)
 
-Each snippet runs on a laptop CPU. Hit **Open in Colab** at the top of this page to run them yourself in a free notebook.
-
-=== "3D Structure Folding"
-
-    ```python
-    from keras_bio.structure.esmfold import ESMFoldConfig, ESMFoldModel
-
-    # Load a lightweight ESMFold model (use "esmfold_v1" for the full-size architecture)
-    model = ESMFoldModel(ESMFoldConfig.from_preset("esmfold_tiny"))
-
-    # Direct folding from amino acid sequences to PDB files
-    result = model.infer("MLKNVQVQLV", num_recycles=3)
-
-    print("Mean pLDDT confidence:", result["plddt"].mean())
-    with open("folded_protein.pdb", "w") as f:
-        f.write(result["pdbs"][0])
-    ```
-
-=== "Protein Embeddings (ESM-2)"
-
-    ```python
-    from keras_bio.protein.esm2 import ESM2Config, ESM2Model, ESMTokenizer
-
-    tokenizer = ESMTokenizer()
-    model = ESM2Model(ESM2Config.from_preset("esm2_t6_8M_UR50D"))
-
-    sequences = ["MKTVRQERLKSIVRILERSKEPVSGAQLAEELSVSRQVIVQDIAYLRSLGYNIVATPRGYVLAGG"]
-    embeddings = model.embed(sequences, tokenizer=tokenizer, pool="mean")
-    print("Embedding vector shape:", embeddings.shape)  # [1, 320]
-    ```
-
-=== "Genomic Long-Context (HyenaDNA)"
-
-    ```python
-    from keras_bio.dna.hyena import HyenaDNAConfig, HyenaDNAModel, HyenaDNATokenizer
-
-    tokenizer = HyenaDNATokenizer()
-    model = HyenaDNAModel(HyenaDNAConfig.from_preset("hyenadna_tiny_1k"))
-
-    dna_seqs = ["ACTG" * 256]
-    embeddings = model.embed(dna_seqs, tokenizer=tokenizer, pool="mean")
-    print("Genomic embedding shape:", embeddings.shape)  # [1, 128]
-    ```
-
-!!! tip "Want the real pretrained weights?"
-    Swap the config constructor for `Model.from_hf("org/checkpoint")`, e.g.
-    `ESM2Model.from_hf("facebook/esm2_t6_8M_UR50D")`. Keras-Bio downloads the official
-    checkpoint and converts it for you. Install the extras first: `pip install "keras-bio[torch,transformers]"`.
-
----
-
-## Everything you get
-
-All free and open source under **Apache-2.0**.
-
-| You get | What it does for you |
-| :--- | :--- |
-| **5 foundation model families** | ESM-2, ESMFold, ProtT5, DNABERT, HyenaDNA |
-| **One-line pretrained loading** | `from_hf(...)` converts official PyTorch weights automatically |
-| **Task heads** | Sequence classification, token classification, masked LM, conditional generation |
-| **Embedding API** | `.embed(seqs, tokenizer, pool=...)`: mean-pooled or per-token features for every sequence model |
-| **Structure tooling** | ESMFold with IPA, confidence metrics, and [PDB export](guides/structure_pdb.md) |
-| **Dependency-free tokenizers** | Protein, k-mer, and nucleotide tokenizers with no `transformers` required |
-| **Native serialization** | `model.save("x.keras")` / `keras.saving.load_model(...)` on any backend |
-| **Porting recipes** | The [weight-porting guide](guides/weights_conversion.md) for any compatible checkpoint |
-| **Colab notebooks** | One runnable notebook for every page in these docs |
-
----
-
-## Foundation Models Matrix
-
-Each model reimplements a peer-reviewed architecture and loads the same checkpoints researchers already use from the Hugging Face Hub.
-
-| Category | Model | Pretrained Checkpoints | Paper | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| **Protein Sequences** | [**ProtT5**](models/protein/prot_t5.md) | `prot_t5_xl_half_uniref50-enc`, `prot_t5_xl_uniref50` | Elnaggar et al., *IEEE TPAMI* 2021 | Ready |
-| **Protein Sequences** | [**ESM-2**](models/protein/esm2.md) | `esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `esm2_t36_3B_UR50D`, `esm2_t48_15B_UR50D` | Lin et al., *Science* 2023 | Ready |
-| **DNA Sequences** | [**DNABERT**](models/dna/dnabert.md) | `dnabert_3`, `dnabert_4`, `dnabert_5`, `dnabert_6` | Ji et al., *Bioinformatics* 2021 | Ready |
-| **DNA Sequences** | [**HyenaDNA**](models/dna/hyenadna.md) | `hyenadna_tiny_1k`, `hyenadna_small_32k`, `hyenadna_medium_160k`, `hyenadna_medium_450k`, `hyenadna_large_1m` | Nguyen et al., *NeurIPS* 2023 | Ready |
-| **3D Structures** | [**ESMFold**](models/structure/esmfold.md) | `esmfold_v1`, `esmfold_tiny` | Lin et al., *Science* 2023 | Ready |
-
----
-
-## The parity guarantee
-
-A port is only useful if it gives the **same answers** as the original. Every model has parity tests that run the official Hugging Face PyTorch model and the Keras-Bio model on the same input. **CI fails if the outputs drift** beyond these tolerances:
-
-| Model | What is compared | Max abs. difference |
+| Pillar | What You Get Out of the Box | Eliminated Pain |
 | :--- | :--- | :--- |
-| ProtT5 | Encoder hidden states, full-model logits | `< 1e-4` |
-| ESM-2 | Hidden states, contact maps (`< 1e-4`), MLM logits | `< 5e-4` |
-| DNABERT | Hidden states, pooler output (`< 1e-4`), MLM logits | `< 5e-4` |
-| HyenaDNA | Pretrained logits | `< 1e-4` |
-| ESMFold | pLDDT, pTM (`< 1e-4`), distogram (`< 1e-3`), atom positions | `< 0.15 Å` |
-
-!!! success "Our promise"
-    If you find an output that doesn't match the reference model, we treat it as a bug.
-    [Open an issue](https://github.com/anas-rz/keras-bio/issues) with the sequence and checkpoint, and it gets priority.
+| **14 Model Families (37 Classes)** | ESM-2, ProtT5, ProGen2, DNABERT, HyenaDNA, ESMFold, SE(3) FrameDiff, ProteinMPNN, LigandMPNN, ChemBERTa, MolFormer, EGNN/SchNet/MPNN, Geneformer, scGPT | No more stitching 12 incompatible research repos |
+| **21+ Live Native Hub Checkpoints** | Pre-converted, parity-verified `.weights.h5` hosted at `anasrz/keras-bio-*` | No downloading PyTorch or running conversion scripts |
+| **Multi-Backend LoRA &amp; Hub API** | `pretrained=True`, `enable_lora()`, `merge_lora()`, `save_pretrained()`, `push_to_hub()` | No PEFT/CUDA version wars; push 2 MB adapters to your own HF repo |
+| **Zero-Dep Bio I/O** | PDB &amp; mmCIF parsers/writers, HETATM ligand/metal extraction, V2000 SDF &amp; XYZ readers, pure-Python tokenizers | No mandatory Biopython, RDKit, or OpenBabel install blockers |
+| **Closed-Loop DBTL Engines** | Cradle-style `ProteinEngineeringCampaign` (enzymes, antibodies, binders) + `DrugDiscoveryCampaign` (QED/Ro5/PAINS, Pareto diversity) | From raw model scores straight to wet-lab-ready candidate libraries |
+| **3-Backend CI &amp; Parity Guarantee** | Every commit tested on TensorFlow, PyTorch, and JAX with strict numerical parity gates | Never guess whether a port matches the published paper |
 
 ---
 
-## Your path from here
+## Verified Numerical Parity (Zero-Drift Guarantee)
 
-Work through these in order; each step builds on the one before.
+Every single ported model is verified against its official upstream PyTorch checkpoint on real biological data (RCSB crystal structures, SMILES drugs, and human PBMC single-cell profiles):
 
-1. **[Install & pick a backend](getting-started/installation.md)** (2 minutes)
-2. **Run your first model**: [ESMFold](models/structure/esmfold.md), [ESM-2](models/protein/esm2.md), or [HyenaDNA](models/dna/hyenadna.md)
-3. **Load real weights** with `from_hf` and extract embeddings for your own sequences
-4. **Fine-tune** a classification head with standard `model.fit(...)`
-5. **Ship it**: save to `.keras`, or export via your backend of choice ([Multi-Backend Guide](getting-started/backends.md))
+| Domain | Model | Official Reference | Verified Max Abs. Diff (Float32) | Real Biological Sanity Check |
+| :--- | :--- | :--- | :---: | :--- |
+| **Protein** | [**ESM-2**](models/protein/esm2.md) | Meta AI (`facebook/esm2_*`) | `< 1e-4` (contacts `< 1e-4`) | Zero-shot mutation fitness &amp; PLL |
+| **Protein** | [**ProtT5**](models/protein/prot_t5.md) | Rostlab (`prot_t5_xl_*`) | `< 1e-4` | Ungated &amp; gated-GELU T5 parity |
+| **Protein** | [**ProGen2**](models/protein/progen2.md) | Salesforce (`progen2-*`) | `< 5e-4` | Autoregressive sequence generation |
+| **DNA** | [**DNABERT**](models/dna/dnabert.md) | `zhihan1996/DNA_bert_*` | `< 1e-4` (pooler) / `< 5e-4` | Promoter &amp; splice-site k-mer MLM |
+| **DNA** | [**HyenaDNA**](models/dna/hyenadna.md) | Stanford (`LongSafari/hyenadna-*`) | `< 1e-4` | Long-range FFT convolution up to 1M bp |
+| **Structure** | [**ESMFold**](models/structure/esmfold.md) | Meta AI (`facebook/esmfold_v1`) | `< 1e-4` pLDDT / `< 0.15 Å` | Direct sequence → 3D PDB export |
+| **Design** | [**ProteinMPNN**](models/design/protein_design.md) | Baker Lab (`dauparas/ProteinMPNN`) | `1.69e-5` | `> 40%` native recovery on `1CRN` &amp; `1UBQ` |
+| **Design** | [**LigandMPNN**](models/design/protein_design.md) | Baker Lab (`dauparas/LigandMPNN`) | **`1.36e-5`** (`2.50e-6` enc.) | `58.3%` recovery &amp; `5.04`-nat pocket shift on `3HTB.cif` + Zn²⁺ on `1CA2.cif` |
+| **Molecules** | [**ChemBERTa**](models/molecules/chemberta.md) | DeepChem (`ChemBERTa-77M-MLM/MTR`) | `7.63e-6` – `4.17e-5` | `> 0.99` MolWt Spearman on 200-task MTR |
+| **Molecules** | [**MolFormer**](models/molecules/molformer.md) | IBM (`ibm/MoLFormer-XL-both-10pct`) | **`4.77e-6`** (hidden) | Linear attention + RoPE SMILES embeddings |
+| **Molecules** | [**3D/2D GNNs**](models/molecules/gnn_and_dbtl.md) | E(3) EGNN, SchNet, MPNN | Exact $E(3)$ equivariance (`< 1e-5`) | Rotation/reflection invariance + Drug DBTL |
+| **Single-Cell** | [**Geneformer**](models/singlecell/geneformer.md) | Broad/Harvard (`Geneformer-V1-10M`) | **`1.72e-5`** (hidden) | `0.975` PBMC T-cell cosine clustering + *in silico* KO |
+| **Single-Cell** | [**scGPT**](models/singlecell/scgpt.md) | Wang Lab (`tdc/scGPT` 51M) | **`7.63e-6`** (hidden) | `0.9976` PBMC T-cell cosine clustering |
+
+!!! success "The Parity Promise"
+    If you find an input where a Keras-Bio model drifts from its official PyTorch checkpoint beyond float32 tolerance, we treat it as a priority-1 bug. [Open an issue](https://github.com/anas-rz/keras-bio/issues) with the sequence/structure and checkpoint ID.
 
 ---
 
-## Built in the open, shaped by its users
+## Ready to Go Deeper?
 
-Keras-Bio is at **v0.1**, so the API is still taking shape. Feedback and contributions made now have the most influence on how it looks at 1.0.
-
-- ⭐ [Star the repo](https://github.com/anas-rz/keras-bio) so other researchers can find it
-- 🐛 [Report a bug or parity mismatch](https://github.com/anas-rz/keras-bio/issues)
-- 🗳 Request the next model: **AlphaFold**, **ChemBERTa**, **MolFormer**, **Geneformer**, and **scGPT** are on the roadmap
-- 🧩 Port a model yourself using the [weight-porting guide](guides/weights_conversion.md)
+- **[Explore Real-World Applications →](applications.md)** — See concrete end-to-end recipes for antibody engineering, enzyme catalysis, hit-to-lead small molecules, gene therapy, and single-cell target discovery.
+- **[See How Keras-Bio Compares →](comparison.md)** — Honest side-by-side comparison with BioNeMo, Hugging Face Transformers + PEFT, Fair-ESM, DeepChem, OpenFold/RFdiffusion, scvi-tools, and Cradle.bio.
+- **[Hub, Pretrained Weights &amp; LoRA Guide →](guides/hub_and_lora.md)** — Pull from `anasrz/keras-bio-*`, fine-tune with LoRA, and push your own adapters in 5 lines.

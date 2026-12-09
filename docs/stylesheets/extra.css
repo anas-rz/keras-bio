@@ -202,3 +202,41 @@ code, kbd, pre {
   font-size: 0.8rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* Interactive Mermaid diagram frame */
+.md-typeset .mermaid {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color--light);
+  margin: 1.5rem 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Learning track badges */
+.track-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.track-beginner { background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); }
+.track-intermediate { background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.35); }
+.track-expert { background: rgba(208, 0, 0, 0.12); color: #d00000; border: 1px solid rgba(208, 0, 0, 0.35); }
+[data-md-color-scheme="slate"] .track-beginner { color: #34d399; }
+[data-md-color-scheme="slate"] .track-intermediate { color: #fbbf24; }
+[data-md-color-scheme="slate"] .track-expert { color: #ff6b6b; }
+
+/* Value Equation & Offer Stack Callout */
+.value-box {
+  padding: 1.5rem 1.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--md-accent-fg-color);
+  background: linear-gradient(135deg, rgba(208, 0, 0, 0.04) 0%, rgba(255, 123, 0, 0.04) 100%);
+  margin: 1.5rem 0;
+}

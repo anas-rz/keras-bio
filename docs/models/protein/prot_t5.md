@@ -11,6 +11,18 @@
 - **Architecture**: T5 Transformer with relative attention bias buckets, RMS LayerNorm, and gated/ungated feed-forward networks.
 - **Tasks**: Feature extraction (per-protein and per-residue embeddings), sequence classification, token classification, and conditional protein generation.
 - **Module**: `keras_bio.protein.prot_t5`
+- **Native Hub Pretrained**: `ProtT5EncoderModel(pretrained=True)` (`anasrz/keras-bio-prot-t5-xl-uniref50`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    SEQ["Protein Sequence<br/>'PRTEINO' → U/Z/O/B → X"] --> TOK["ProtT5Tokenizer<br/>Spaced AA Tokens"]
+    TOK --> EMB["Shared Embedding"]
+    EMB --> ENC["24× T5 Encoder Blocks<br/>RMSNorm · Relative Position Bias<br/>Multi-Head Attention · FFN"]
+    ENC --> NORM["Final RMSNorm"]
+    NORM --> POOL["Mean / Per-Residue Embeddings<br/>(or T5 Decoder / Classifier Head)"]
+```
 
 ---
 

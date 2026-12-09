@@ -12,6 +12,18 @@
 - **Core Mechanism**: Hyena recurrence with implicit long convolution filters parametrized by MLPs, sine activations, and exponential window modulations. Convolutions are evaluated in $O(L \log L)$ time via the Convolution Theorem and Fast Fourier Transforms (`ops.rfft` / `ops.irfft`).
 - **Context Length**: Scales from 1k up to 1M base pairs.
 - **Module**: `keras_bio.dna.hyena`
+- **Native Hub Pretrained**: `HyenaDNAModel(pretrained=True)` (`anasrz/keras-bio-hyenadna-tiny-1k`, `hyenadna_small_32k`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    DNA["Ultra-Long DNA<br/>(1k → 1M Base Pairs)"] --> TOK["Single-Nucleotide Tokenizer<br/>A · C · G · T · N"]
+    TOK --> PROJ["Short Depthwise Conv1D<br/>(v, x1, x2 Projections)"]
+    PROJ --> FFT["Implicit Long Filter MLP<br/>+ O(L log L) FFT Convolution"]
+    FFT --> GATE["Multiplicative Data Gating<br/>+ Residual MLP"]
+    GATE --> OUT["Single-Nucleotide Embeddings<br/>/ Causal LM / Sequence Classifier"]
+```
 
 ---
 

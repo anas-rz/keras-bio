@@ -53,7 +53,11 @@ extra_css:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -89,6 +93,12 @@ nav:
   - Getting Started:
       - Installation: getting-started/installation.md
       - Multi-Backend Guide: getting-started/backends.md
+      - Beginner Track (0 → First Result): tracks/beginner.md
+      - Intermediate Track (LoRA, Hub & Design): tracks/intermediate.md
+      - Expert Track (DBTL, 3D GNNs & Custom Models): tracks/expert.md
+  - Applications & Comparison:
+      - Real-World Applications: applications.md
+      - Industry Comparison: comparison.md
   - Protein Models:
       - ProtT5: models/protein/prot_t5.md
       - ESM-2: models/protein/esm2.md
@@ -103,10 +113,9 @@ nav:
   - Single-Cell Omics:
       - Geneformer: models/singlecell/geneformer.md
       - scGPT: models/singlecell/scgpt.md
-  - 3D Structure Models:
+  - 3D Structure & Design:
       - ESMFold: models/structure/esmfold.md
-  - Protein Design:
-      - End-to-End Pipeline: models/design/protein_design.md
+      - End-to-End Protein & Ligand Design: models/design/protein_design.md
   - Guides:
       - Hub, Pretrained & LoRA: guides/hub_and_lora.md
       - Weight Porting: guides/weights_conversion.md

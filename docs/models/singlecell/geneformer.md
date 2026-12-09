@@ -14,6 +14,18 @@
 - **Rank-Value Encoding (`GeneformerTokenizer`)**: Normalizes each cell to 10,000 total counts, scales each gene by its corpus-wide non-zero median expression (preventing housekeeping genes from drowning out cell-type regulators), and ranks expressed genes in descending order. Supports both **V1** (30M corpus, 2048 context) and **V2** (104M corpus, 4096 context with `<cls>`/`<eos>`).
 - **Models**: `GeneformerModel` (with `.embed_cells(...)` and `.in_silico_perturbation(...)`), `GeneformerForMaskedLM`, `GeneformerForSequenceClassification`, and `GeneformerForTokenClassification`.
 - **Module**: `keras_bio.singlecell.geneformer`
+- **Native Hub Pretrained**: `GeneformerForMaskedLM(pretrained=True)` (`anasrz/keras-bio-geneformer-v1-10m`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    CNT["scRNA-seq Count Matrix<br/>(Cells × Genes)"] --> NORM["Library Norm (10k) ÷<br/>Corpus Gene Medians"]
+    NORM --> RANK["Descending Rank-Value<br/>Gene Token Sequence"]
+    RANK --> BERT["6–20× BERT Encoder<br/>(25,426 Gene Vocab)"]
+    BERT --> OUT1["Cell-State Embeddings<br/>&amp; Cell-Type Classifier"]
+    BERT --> OUT2["In Silico Gene Knockout<br/>(Delete / Shift Gene Rank)"]
+```
 
 ---
 

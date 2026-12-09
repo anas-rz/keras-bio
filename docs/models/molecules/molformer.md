@@ -16,6 +16,17 @@
 - **Architecture**: RoPE + orthogonal random feature map (`ReLU` kernel, 32 components/head) + $O(N)$ linear self-attention + Post-LN blocks + final LayerNorm + masked mean pooling (`masked_avg_pool1d`).
 - **Models**: `MolFormerModel`, `MolFormerForMaskedLM`, and `MolFormerForSequenceClassification`.
 - **Module**: `keras_bio.molecules.molformer`
+- **Native Hub Pretrained**: `MolFormerForMaskedLM(pretrained=True)` (`anasrz/keras-bio-molformer-xl-both-10pct`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    SM["SMILES String"] --> TOK["MolFormerTokenizer<br/>2,362-Token Schwaller Regex"]
+    TOK --> ENC["12× MoLFormer Layers<br/>RoPE + O(N) Orthogonal Random<br/>Feature Linear Attention"]
+    ENC --> POOL["Masked Mean Pooling"]
+    POOL --> HEAD["Molecular Embeddings / MLM /<br/>Residual MLP Classifier + LoRA"]
+```
 
 ---
 

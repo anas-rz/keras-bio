@@ -11,6 +11,17 @@
 - **Tokenization**: Overlapping $k$-mers ($k=3, 4, 5, 6$) translating nucleotide strings (e.g. `ATCG...`) into $k$-mer tokens.
 - **Tasks**: Promoter detection, transcription factor binding site (TFBS) identification, splice site prediction, and masked genomic language modeling.
 - **Module**: `keras_bio.dna.dnabert`
+- **Native Hub Pretrained**: `DNABERTForMaskedLM(pretrained=True)` (`anasrz/keras-bio-dnabert-6`, `dnabert_3`)
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    DNA["DNA Sequence<br/>'ATCGATCG...'"] --> KMER["Sliding k-mer Tokenizer<br/>(k=3..6 Overlapping Tokens)"]
+    KMER --> EMB["Word + Position + Type Embeddings"]
+    EMB --> ENC["12× Bidirectional BERT Blocks<br/>Multi-Head Self-Attention + GELU FFN"]
+    ENC --> HEADS["Promoter / Splice / TFBS Classifier<br/>or Masked k-mer LM Head"]
+```
 
 ---
 
