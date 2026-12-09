@@ -1,6 +1,6 @@
-# 3D Structure & PDB Export
+# 3D Structure, PDB & mmCIF I/O
 
-`keras-bio` provides a protein structure pipeline to inspect and serialize predicted 3D atomic structures into standard PDB (Protein Data Bank) files.
+`keras-bio` provides a zero-dependency protein & ligand structure pipeline to parse and serialize 3D atomic structures in both **PDB** (`.pdb`) and **mmCIF** (`.cif` / `.mmcif`) formats — including automatic extraction of non-polymer ligands, substrates, cofactors, and metal ions (`HETATM`).
 
 ## Coordinates & Atom Representations
 
@@ -30,6 +30,31 @@ prot = ProteinStructure(
 # Convert to standard PDB text
 pdb_string = protein_to_pdb(prot)
 print(pdb_string)
+```
+
+---
+
+## mmCIF I/O & Non-Polymer Ligand / Metal Extraction
+
+Modern RCSB structures (and AlphaFold 3 / Boltz outputs) use **mmCIF** (`.cif`). Use `load_structure`, `save_mmcif`, and `parse_structure_with_ligands` to work seamlessly across `.cif` and `.pdb` files with zero external dependencies:
+
+```python
+from keras_bio.structure.io import (
+    load_structure,
+    parse_structure_with_ligands,
+    save_mmcif,
+)
+
+# Auto-detects .cif/.mmcif or .pdb
+prot = load_structure("3HTB.cif", chain_id="A")
+
+# Extract all protein chains AND non-polymer ligands, cofactors & metal ions
+chains, ligands = parse_structure_with_ligands("1CA2.cif")
+print("Chains:", list(chains.keys()))
+print("Ligands/metals:", ligands.elements, "Z =", ligands.atomic_numbers)
+
+# Write protein + ligand complex back to valid mmCIF
+save_mmcif(chains["A"], "output_complex.cif", entry_id="1CA2", ligands=ligands)
 ```
 
 ---

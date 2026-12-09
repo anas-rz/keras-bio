@@ -12,13 +12,25 @@
 
 ---
 
-## Inverse Folding (ProteinMPNN)
+## Inverse Folding (ProteinMPNN & LigandMPNN)
 
 ::: keras_bio.design.protein_mpnn.config.ProteinMPNNConfig
     options:
       show_root_heading: true
 
 ::: keras_bio.design.protein_mpnn.modeling.ProteinMPNNModel
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.ligand_mpnn.config.LigandMPNNConfig
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.ligand_mpnn.modeling.LigandMPNNModel
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.ligand_mpnn.convert.load_ligand_mpnn_from_pt
     options:
       show_root_heading: true
 

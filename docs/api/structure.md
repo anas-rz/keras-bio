@@ -18,3 +18,32 @@
     options:
       show_root_heading: true
 
+---
+
+## mmCIF & Ligand / Metal Extraction
+
+::: keras_bio.structure.io.LigandContext
+    options:
+      show_root_heading: true
+
+::: keras_bio.structure.io.load_structure
+    options:
+      show_root_heading: true
+
+::: keras_bio.structure.io.parse_structure_with_ligands
+    options:
+      show_root_heading: true
+
+::: keras_bio.structure.io.protein_to_mmcif
+    options:
+      show_root_heading: true
+
+::: keras_bio.structure.io.save_mmcif
+    options:
+      show_root_heading: true
+
+::: keras_bio.structure.io.load_mmcif
+    options:
+      show_root_heading: true
+
+

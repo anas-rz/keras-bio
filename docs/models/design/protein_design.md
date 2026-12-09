@@ -2,9 +2,11 @@
 
 `keras-bio` provides a complete, multi-backend **end-to-end protein design suite** in `keras_bio.design` and `keras_bio.structure`:
 
-1. **Structure I/O & Geometry Metrics** (`keras_bio.structure.io`, `keras_bio.structure.metrics`): Zero-dependency PDB parsing/writing, Kabsch alignment, `scRMSD`, `TM-score`, steric clash detection, Ramachandran secondary structure estimation, and multi-chain interface metrics (`iPAE`, `interface_contacts`).
+1. **Structure I/O & Geometry Metrics** (`keras_bio.structure.io`, `keras_bio.structure.metrics`): Zero-dependency **PDB and mmCIF (`.cif`)** parsing/writing, non-polymer ligand/cofactor/metal (`HETATM`) extraction, Kabsch alignment, `scRMSD`, `TM-score`, steric clash detection, Ramachandran secondary structure estimation, and multi-chain interface metrics (`iPAE`, `interface_contacts`).
 2. **De Novo Backbone Generation** (`keras_bio.design.frame_diffusion`): FrameDiff-style `SE3FrameDiffusionModel` over $SE(3)$ rigid frames supporting unconditional generation and motif scaffolding (`fixed_mask`).
-3. **Inverse Folding** (`keras_bio.design.protein_mpnn`): `ProteinMPNNModel` with official pretrained `v_48_020` / `s_48_020` PyTorch weight porting, single-chain and multi-chain binder design.
+3. **Inverse Folding (Backbone & Atomic-Context)** (`keras_bio.design.protein_mpnn`, `keras_bio.design.ligand_mpnn`):
+    - `ProteinMPNNModel` with official pretrained `v_48_020` / `s_48_020` PyTorch weight porting for single-chain and multi-chain binder design.
+    - `LigandMPNNModel` with official pretrained `dauparas/LigandMPNN` (`ligandmpnn_v_32_010_25`) PyTorch weight porting (exact float32 parity `< 1.5e-5` on RCSB `3HTB.cif`) for enzyme–substrate, cofactor, nucleotide, and metalloenzyme design directly from `.cif` or `.pdb`.
 4. **Sequence-Only Generation & Evolution** (`keras_bio.protein.progen2`, `keras_bio.design.samplers`): `ProGen2ForCausalLM`, `esm2_gibbs_sample`, and ESMFold MCMC `hallucinate_protein`.
 5. **Forward-Folding Validation & Ranking** (`keras_bio.design.validation`, `keras_bio.design.scoring`): `validate_designed_sequences`, `validate_complex_binders`, `compute_esm2_pll`, `score_mutations_esm2`, `filter_developability`, and `select_diverse_candidates`.
 6. **Unified Orchestrator** (`keras_bio.design.pipeline`): `ProteinDesignPipeline` + `PipelineConfig`.
@@ -96,6 +98,31 @@
         )
     )
     ```
+
+---
+
+## Atomic-Context Enzyme & Ligand Design (`LigandMPNNModel`)
+
+When designing enzyme active sites, metal-binding pockets, or small-molecule biosensors, `LigandMPNNModel` conditions every residue on both its 3D protein neighborhood and its $M=25$ nearest non-protein ligand/cofactor/metal atoms using periodic-table atomic encodings and spherical local-frame orientation features:
+
+```python
+from keras_bio.design.ligand_mpnn import LigandMPNNModel
+
+# Load official pretrained dauparas/LigandMPNN weights (2.62M params)
+model = LigandMPNNModel.from_pt("ligandmpnn_v_32_010_25")
+
+# Design sequences directly from an mmCIF (or PDB) enzyme-ligand complex
+# Automatically extracts backbone chains AND HETATM ligands/metals (excluding HOH/H)
+res = model.design_from_structure(
+    "3HTB.cif",          # T4 Lysozyme bound to JZ4 / PO4 / BME
+    fixed_positions=[10, 19],
+    num_samples=4,
+    temperature=0.1,
+    seed=42,
+)
+print("Ligands detected:", res["ligand_res_names"], f"({res['num_ligand_atoms']} atoms)")
+print("Best design recovery:", f"{max(res['sequence_recovery']):.1%}")
+```
 
 ---
 

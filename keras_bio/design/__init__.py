@@ -4,6 +4,7 @@ from keras_bio.design import (
     campaign,
     frame_diffusion,
     lead_gen,
+    ligand_mpnn,
     pipeline,
     profiles,
     protein_mpnn,
@@ -23,6 +24,13 @@ from keras_bio.design.lead_gen import (
     propose_candidates_multi_model,
     reverse_translate_to_dna,
     select_pareto_diverse_library,
+)
+from keras_bio.design.ligand_mpnn import (
+    LIGAND_MPNN_PRESETS,
+    LigandMPNNConfig,
+    LigandMPNNModel,
+    load_ligand_mpnn_from_pt,
+    select_ligand_context_for_backbone,
 )
 from keras_bio.design.pipeline import PipelineConfig, ProteinDesignPipeline
 from keras_bio.design.profiles import (
@@ -64,6 +72,7 @@ from keras_bio.design.validation import (
 __all__ = [
     # Submodules
     "protein_mpnn",
+    "ligand_mpnn",
     "frame_diffusion",
     "scoring",
     "samplers",
@@ -77,6 +86,11 @@ __all__ = [
     "ProteinMPNNConfig",
     "ProteinMPNNModel",
     "load_protein_mpnn_from_pt",
+    "LIGAND_MPNN_PRESETS",
+    "LigandMPNNConfig",
+    "LigandMPNNModel",
+    "load_ligand_mpnn_from_pt",
+    "select_ligand_context_for_backbone",
     "FrameDiffusionConfig",
     "SE3FrameDiffusionModel",
     # Scoring, samplers, validation, pipeline

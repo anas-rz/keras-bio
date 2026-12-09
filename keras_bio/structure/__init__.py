@@ -1,15 +1,26 @@
-"""Macromolecular structure modeling, PDB I/O, and 3D geometry metrics."""
+"""Macromolecular structure modeling, PDB/mmCIF I/O, ligand extraction, and 3D metrics."""
 
 from keras_bio.structure import esmfold, io, metrics
 from keras_bio.structure.esmfold import ESMFoldConfig, ESMFoldModel, load_esmfold_from_hf
 from keras_bio.structure.io import (
+    ELEMENT_SYMBOL_TO_Z,
+    LigandContext,
     ProteinStructure,
     extract_backbone_coords,
+    extract_ligands_from_mmcif,
+    extract_ligands_from_pdb,
+    load_mmcif,
     load_pdb,
+    load_structure,
+    mmcif_to_protein,
+    parse_mmcif_chains,
     parse_pdb_chains,
+    parse_structure_with_ligands,
     pdb_to_protein,
+    protein_to_mmcif,
     protein_to_pdb,
     protein_to_sequence,
+    save_mmcif,
     save_pdb,
 )
 from keras_bio.structure.metrics import (
@@ -29,12 +40,23 @@ __all__ = [
     "ESMFoldModel",
     "ESMFoldConfig",
     "load_esmfold_from_hf",
+    "ELEMENT_SYMBOL_TO_Z",
+    "LigandContext",
     "ProteinStructure",
     "protein_to_pdb",
     "parse_pdb_chains",
     "pdb_to_protein",
     "load_pdb",
     "save_pdb",
+    "protein_to_mmcif",
+    "parse_mmcif_chains",
+    "mmcif_to_protein",
+    "load_mmcif",
+    "save_mmcif",
+    "load_structure",
+    "extract_ligands_from_pdb",
+    "extract_ligands_from_mmcif",
+    "parse_structure_with_ligands",
     "extract_backbone_coords",
     "protein_to_sequence",
     "kabsch_align",
