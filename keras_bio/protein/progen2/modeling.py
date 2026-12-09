@@ -13,14 +13,18 @@ import keras
 from keras import layers, ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.protein.progen2.config import ProGen2Config
 from keras_bio.protein.progen2.layers import ProGen2Block
 from keras_bio.protein.progen2.tokenizer import ProGen2Tokenizer
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ProGen2Model(keras.Model):
+class ProGen2Model(KerasBioHubMixin, keras.Model):
     """ProGen2 Transformer decoder backbone."""
+
+    CONFIG_CLASS = ProGen2Config
+    DEFAULT_PRETRAINED_PRESET = "progen2_small"
 
     def __init__(self, config: ProGen2Config, **kwargs: Any):
         super().__init__(**kwargs)
@@ -98,8 +102,11 @@ class ProGen2Model(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ProGen2ForCausalLM(keras.Model):
+class ProGen2ForCausalLM(KerasBioHubMixin, keras.Model):
     """ProGen2 causal language model for de novo protein sequence generation & scoring."""
+
+    CONFIG_CLASS = ProGen2Config
+    DEFAULT_PRETRAINED_PRESET = "progen2_small"
 
     def __init__(self, config: ProGen2Config, **kwargs: Any):
         super().__init__(**kwargs)

@@ -108,9 +108,11 @@ nav:
   - Protein Design:
       - End-to-End Pipeline: models/design/protein_design.md
   - Guides:
+      - Hub, Pretrained & LoRA: guides/hub_and_lora.md
       - Weight Porting: guides/weights_conversion.md
-      - PDB Structure Export: guides/structure_pdb.md
+      - PDB & mmCIF I/O: guides/structure_pdb.md
   - API Reference:
+      - Hub & LoRA: api/hub.md
       - Protein: api/protein.md
       - DNA: api/dna.md
       - Molecules: api/molecules.md

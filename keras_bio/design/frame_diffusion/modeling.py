@@ -12,6 +12,7 @@ from keras import ops
 import numpy as np
 
 from keras_bio.design.frame_diffusion.config import FrameDiffusionConfig
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.design.frame_diffusion.layers import (
     FrameEdgeEmbedder,
     FrameNodeEmbedder,
@@ -29,8 +30,11 @@ from keras_bio.structure.io import BACKBONE_ATOM_INDICES, ProteinStructure, prot
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class SE3FrameDiffusionModel(keras.Model):
+class SE3FrameDiffusionModel(KerasBioHubMixin, keras.Model):
     """FrameDiff-style SE(3) diffusion network predicting denoised protein backbone frames."""
+
+    CONFIG_CLASS = FrameDiffusionConfig
+    DEFAULT_PRETRAINED_PRESET = None
 
     def __init__(self, config: FrameDiffusionConfig, **kwargs: Any):
         super().__init__(**kwargs)

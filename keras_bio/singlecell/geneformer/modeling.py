@@ -13,6 +13,7 @@ import keras
 from keras import layers, ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.singlecell.geneformer.config import GeneformerConfig
 from keras_bio.singlecell.geneformer.layers import (
     GeneformerEmbeddings,
@@ -62,13 +63,16 @@ def _resolve_config(
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class GeneformerModel(keras.Model):
+class GeneformerModel(KerasBioHubMixin, keras.Model):
     """Geneformer BERT Transformer encoder backbone for single-cell RNA-seq.
 
     Args:
         config: Optional `GeneformerConfig`. Defaults to `geneformer_v1_10m`.
         add_pooling_layer: Whether to attach the BERT `[CLS]` tanh pooler.
     """
+
+    CONFIG_CLASS = GeneformerConfig
+    DEFAULT_PRETRAINED_PRESET = "geneformer_v1_10m"
 
     def __init__(
         self,
@@ -305,8 +309,11 @@ class GeneformerModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class GeneformerForMaskedLM(keras.Model):
+class GeneformerForMaskedLM(KerasBioHubMixin, keras.Model):
     """Geneformer with Masked Language Modeling head for gene expression recovery."""
+
+    CONFIG_CLASS = GeneformerConfig
+    DEFAULT_PRETRAINED_PRESET = "geneformer_v1_10m"
 
     def __init__(self, config: Optional[GeneformerConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -405,8 +412,11 @@ class GeneformerForMaskedLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class GeneformerForSequenceClassification(keras.Model):
+class GeneformerForSequenceClassification(KerasBioHubMixin, keras.Model):
     """Geneformer cell-level classifier (cell-type annotation, disease state, tissue)."""
+
+    CONFIG_CLASS = GeneformerConfig
+    DEFAULT_PRETRAINED_PRESET = "geneformer_v1_10m"
 
     def __init__(self, config: Optional[GeneformerConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -496,8 +506,11 @@ class GeneformerForSequenceClassification(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class GeneformerForTokenClassification(keras.Model):
+class GeneformerForTokenClassification(KerasBioHubMixin, keras.Model):
     """Geneformer per-gene classifier (dosage sensitivity, chromatin bivalence, TF regulators)."""
+
+    CONFIG_CLASS = GeneformerConfig
+    DEFAULT_PRETRAINED_PRESET = "geneformer_v1_10m"
 
     def __init__(self, config: Optional[GeneformerConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)

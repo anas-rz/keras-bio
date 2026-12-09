@@ -13,6 +13,7 @@ import keras
 from keras import layers, ops
 
 from keras_bio.dna.dnabert.config import DNABERTConfig
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.dna.dnabert.layers import (
     DNABERTEmbeddings,
     DNABERTLMHead,
@@ -42,7 +43,7 @@ def _unpack_dnabert_inputs(inputs: Any) -> Tuple[Any, Any, Any, Any]:
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class DNABERTModel(keras.Model):
+class DNABERTModel(KerasBioHubMixin, keras.Model):
     """DNABERT Transformer Encoder backbone with pooler.
 
     Args:
@@ -50,6 +51,9 @@ class DNABERTModel(keras.Model):
             6-mer DNABERT preset (`dnabert_6`).
         add_pooling_layer: Whether to include the pooler layer. Defaults to True.
     """
+
+    CONFIG_CLASS = DNABERTConfig
+    DEFAULT_PRETRAINED_PRESET = "dnabert_6"
 
     def __init__(
         self,
@@ -254,8 +258,11 @@ class DNABERTModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class DNABERTForMaskedLM(keras.Model):
+class DNABERTForMaskedLM(KerasBioHubMixin, keras.Model):
     """DNABERT model with Masked Language Modeling (MLM) head."""
+
+    CONFIG_CLASS = DNABERTConfig
+    DEFAULT_PRETRAINED_PRESET = "dnabert_6"
 
     def __init__(self, config: Optional[DNABERTConfig] = None, **kwargs: Any):
         if config is None:
@@ -334,8 +341,11 @@ class DNABERTForMaskedLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class DNABERTForSequenceClassification(keras.Model):
+class DNABERTForSequenceClassification(KerasBioHubMixin, keras.Model):
     """DNABERT model with sequence-level classification head on pooled [CLS] embedding."""
+
+    CONFIG_CLASS = DNABERTConfig
+    DEFAULT_PRETRAINED_PRESET = "dnabert_6"
 
     def __init__(
         self,
@@ -404,8 +414,11 @@ class DNABERTForSequenceClassification(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class DNABERTForTokenClassification(keras.Model):
+class DNABERTForTokenClassification(KerasBioHubMixin, keras.Model):
     """DNABERT model with per-token/per-kmer classification head."""
+
+    CONFIG_CLASS = DNABERTConfig
+    DEFAULT_PRETRAINED_PRESET = "dnabert_6"
 
     def __init__(
         self,

@@ -12,6 +12,7 @@ import keras
 from keras import ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.singlecell.scgpt.config import ScGPTConfig
 from keras_bio.singlecell.scgpt.layers import (
     ScGPTBatchEncoder,
@@ -76,8 +77,11 @@ def _extract_cell_embedding(
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ScGPTModel(keras.Model):
+class ScGPTModel(KerasBioHubMixin, keras.Model):
     """scGPT single-cell Transformer encoder backbone (gene + expression + optional batch)."""
+
+    CONFIG_CLASS = ScGPTConfig
+    DEFAULT_PRETRAINED_PRESET = "scgpt_human"
 
     def __init__(self, config: Optional[ScGPTConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -226,8 +230,11 @@ class ScGPTModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ScGPTForExpressionPrediction(keras.Model):
+class ScGPTForExpressionPrediction(KerasBioHubMixin, keras.Model):
     """scGPT backbone + `ExprDecoder` (+ optional `MVCDecoder`) for masked expression & perturbation."""
+
+    CONFIG_CLASS = ScGPTConfig
+    DEFAULT_PRETRAINED_PRESET = "scgpt_human"
 
     def __init__(self, config: Optional[ScGPTConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -353,8 +360,11 @@ class ScGPTForExpressionPrediction(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ScGPTForCellClassification(keras.Model):
+class ScGPTForCellClassification(KerasBioHubMixin, keras.Model):
     """scGPT backbone + `ScGPTClsDecoder` for single-cell type annotation."""
+
+    CONFIG_CLASS = ScGPTConfig
+    DEFAULT_PRETRAINED_PRESET = "scgpt_human"
 
     def __init__(self, config: Optional[ScGPTConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)

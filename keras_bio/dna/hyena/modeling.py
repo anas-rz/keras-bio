@@ -13,6 +13,7 @@ from keras import layers, ops
 import numpy as np
 
 from keras_bio.dna.hyena.config import HyenaDNAConfig
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.dna.hyena.layers import HyenaBlock
 
 
@@ -31,12 +32,15 @@ def _unpack_hyena_inputs(inputs: Any) -> Tuple[Any, Optional[Any]]:
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class HyenaDNAModel(keras.Model):
+class HyenaDNAModel(KerasBioHubMixin, keras.Model):
     """HyenaDNA sub-quadratic genomic backbone encoder.
 
     Args:
         config: Optional HyenaDNAConfig instance. Defaults to `hyenadna_tiny_1k`.
     """
+
+    CONFIG_CLASS = HyenaDNAConfig
+    DEFAULT_PRETRAINED_PRESET = "hyenadna_tiny_1k"
 
     def __init__(
         self,
@@ -205,8 +209,11 @@ class HyenaDNAModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class HyenaDNAForCausalLM(keras.Model):
+class HyenaDNAForCausalLM(KerasBioHubMixin, keras.Model):
     """HyenaDNA model with causal language modeling head for autoregressive generation."""
+
+    CONFIG_CLASS = HyenaDNAConfig
+    DEFAULT_PRETRAINED_PRESET = "hyenadna_tiny_1k"
 
     def __init__(
         self,
@@ -282,8 +289,11 @@ class HyenaDNAForCausalLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class HyenaDNAForSequenceClassification(keras.Model):
+class HyenaDNAForSequenceClassification(KerasBioHubMixin, keras.Model):
     """HyenaDNA model with sequence classification head at the last non-pad token."""
+
+    CONFIG_CLASS = HyenaDNAConfig
+    DEFAULT_PRETRAINED_PRESET = "hyenadna_tiny_1k"
 
     def __init__(
         self,

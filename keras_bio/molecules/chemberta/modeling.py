@@ -13,6 +13,7 @@ import keras
 from keras import ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.molecules.chemberta.config import ChemBERTaConfig
 from keras_bio.molecules.chemberta.layers import (
     ChemBERTaClassificationHead,
@@ -66,13 +67,16 @@ def _resolve_config(
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ChemBERTaModel(keras.Model):
+class ChemBERTaModel(KerasBioHubMixin, keras.Model):
     """ChemBERTa RoBERTa Transformer encoder backbone for SMILES molecules.
 
     Args:
         config: Optional `ChemBERTaConfig`. Defaults to ChemBERTa-2 77M-MLM settings.
         add_pooling_layer: Whether to attach a `[CLS]`/`<s>` tanh pooler layer.
     """
+
+    CONFIG_CLASS = ChemBERTaConfig
+    DEFAULT_PRETRAINED_PRESET = "chemberta_77m_mlm"
 
     def __init__(
         self,
@@ -277,8 +281,11 @@ class ChemBERTaModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ChemBERTaForMaskedLM(keras.Model):
+class ChemBERTaForMaskedLM(KerasBioHubMixin, keras.Model):
     """ChemBERTa with Masked Language Modeling head for SMILES infill & scoring."""
+
+    CONFIG_CLASS = ChemBERTaConfig
+    DEFAULT_PRETRAINED_PRESET = "chemberta_77m_mlm"
 
     def __init__(self, config: Optional[ChemBERTaConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -427,12 +434,15 @@ class ChemBERTaForMaskedLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ChemBERTaForSequenceClassification(keras.Model):
+class ChemBERTaForSequenceClassification(KerasBioHubMixin, keras.Model):
     """ChemBERTa with a sequence classification head (`tanh` MLP on first token).
 
     Suitable for MoleculeNet binary/multi-class tasks (BBBP, BACE, HIV, ClinTox,
     Tox21) or fine-tuned single/multi-target molecular property prediction.
     """
+
+    CONFIG_CLASS = ChemBERTaConfig
+    DEFAULT_PRETRAINED_PRESET = "chemberta_77m_mlm"
 
     def __init__(self, config: Optional[ChemBERTaConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -512,13 +522,16 @@ class ChemBERTaForSequenceClassification(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ChemBERTaForMultiTaskRegression(keras.Model):
+class ChemBERTaForMultiTaskRegression(KerasBioHubMixin, keras.Model):
     """ChemBERTa-2 Multi-Task Regression model (`DeepChem/ChemBERTa-77M-MTR`).
 
     Predicts 199 normalized physicochemical molecular descriptors simultaneously
     using DeepChem's `RobertaForRegression` (`dense -> relu -> out_proj`) head,
     with built-in denormalization via the checkpoint's `norm_mean` and `norm_std`.
     """
+
+    CONFIG_CLASS = ChemBERTaConfig
+    DEFAULT_PRETRAINED_PRESET = "chemberta_77m_mtr"
 
     def __init__(self, config: Optional[ChemBERTaConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)

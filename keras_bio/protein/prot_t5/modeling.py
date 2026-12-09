@@ -14,6 +14,7 @@ import keras
 from keras import layers, ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.protein.prot_t5.config import ProtT5Config
 from keras_bio.protein.prot_t5.layers import (
     MASK_NEG,
@@ -106,13 +107,16 @@ def _shift_right(input_ids, decoder_start_token_id: int):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ProtT5EncoderModel(keras.Model):
+class ProtT5EncoderModel(KerasBioHubMixin, keras.Model):
     """ProtT5 Transformer Encoder model (no decoder, no LM head).
 
     Takes protein token IDs and outputs per-residue embeddings `(batch, seq, d_model)`.
     Primary model used for protein representation learning, variant effect prediction,
     and downstream feature extraction.
     """
+
+    CONFIG_CLASS = ProtT5Config
+    DEFAULT_PRETRAINED_PRESET = "prot_t5_xl_uniref50"
 
     def __init__(self, config: Optional[ProtT5Config] = None, **kwargs):
         if config is None:
@@ -230,8 +234,11 @@ class ProtT5EncoderModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ProtT5Model(keras.Model):
+class ProtT5Model(KerasBioHubMixin, keras.Model):
     """Full ProtT5 Transformer Encoder-Decoder model (without language modeling head)."""
+
+    CONFIG_CLASS = ProtT5Config
+    DEFAULT_PRETRAINED_PRESET = "prot_t5_xl_uniref50"
 
     def __init__(self, config: Optional[ProtT5Config] = None, **kwargs):
         if config is None:

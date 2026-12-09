@@ -13,6 +13,7 @@ from keras import layers, ops
 import numpy as np
 
 from keras_bio.design.ligand_mpnn.config import LigandMPNNConfig
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.design.ligand_mpnn.layers import (
     DecLayerJ,
     ProteinFeaturesLigand,
@@ -37,13 +38,16 @@ from keras_bio.structure.io import (
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class LigandMPNNModel(keras.Model):
+class LigandMPNNModel(KerasBioHubMixin, keras.Model):
     """LigandMPNN encoder-decoder inverse folding model (Dauparas et al., 2025).
 
     Args:
         config: Optional `LigandMPNNConfig`. Defaults to `ligandmpnn_v_32_010_25`
             architecture (`k_neighbors=32`, `atom_context_num=25`, `hidden_dim=128`).
     """
+
+    CONFIG_CLASS = LigandMPNNConfig
+    DEFAULT_PRETRAINED_PRESET = "ligandmpnn_v_32_010_25"
 
     def __init__(self, config: Optional[LigandMPNNConfig] = None, **kwargs: Any):
         if config is None:

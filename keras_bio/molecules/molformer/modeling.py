@@ -12,6 +12,7 @@ import keras
 from keras import layers, ops
 import numpy as np
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.molecules.molformer.config import MolFormerConfig
 from keras_bio.molecules.molformer.layers import (
     MolFormerClassificationHead,
@@ -73,13 +74,16 @@ def masked_avg_pool1d(
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class MolFormerModel(keras.Model):
+class MolFormerModel(KerasBioHubMixin, keras.Model):
     """IBM MoLFormer RoPE + O(N) linear-attention encoder backbone.
 
     Args:
         config: Optional `MolFormerConfig`. Defaults to `molformer_xl_both_10pct`.
         add_pooling_layer: Whether to compute `pooler_output` via masked mean pooling.
     """
+
+    CONFIG_CLASS = MolFormerConfig
+    DEFAULT_PRETRAINED_PRESET = "molformer_xl_both_10pct"
 
     def __init__(
         self,
@@ -277,8 +281,11 @@ class MolFormerModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class MolFormerForMaskedLM(keras.Model):
+class MolFormerForMaskedLM(KerasBioHubMixin, keras.Model):
     """MolFormer with Masked Language Modeling head for SMILES infill & scoring."""
+
+    CONFIG_CLASS = MolFormerConfig
+    DEFAULT_PRETRAINED_PRESET = "molformer_xl_both_10pct"
 
     def __init__(self, config: Optional[MolFormerConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)
@@ -424,8 +431,11 @@ class MolFormerForMaskedLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class MolFormerForSequenceClassification(keras.Model):
+class MolFormerForSequenceClassification(KerasBioHubMixin, keras.Model):
     """MolFormer with 2-layer residual MLP classification/regression head."""
+
+    CONFIG_CLASS = MolFormerConfig
+    DEFAULT_PRETRAINED_PRESET = "molformer_xl_both_10pct"
 
     def __init__(self, config: Optional[MolFormerConfig] = None, **kwargs: Any):
         config = _resolve_config(config, kwargs)

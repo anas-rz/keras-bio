@@ -17,6 +17,7 @@ import keras_bio.structure.esmfold.residue_constants as rc
 import keras_bio.structure.esmfold.feats as feats
 import keras_bio.structure.esmfold.layers as kl
 import keras_bio.structure.esmfold.pdb_utils as pdb_utils
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.structure.esmfold.config import ESMFoldConfig
 from keras_bio.protein.esm2.config import ESM2Config
 from keras_bio.protein.esm2.modeling import ESM2Model
@@ -62,10 +63,13 @@ def compute_predicted_aligned_error(logits, max_bin: int = 31, no_bins: int = 64
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ESMFoldModel(keras.Model):
+class ESMFoldModel(KerasBioHubMixin, keras.Model):
     """
     Complete end-to-end ESMFold 3D protein structure prediction model.
     """
+
+    CONFIG_CLASS = ESMFoldConfig
+    DEFAULT_PRETRAINED_PRESET = "esmfold_v1"
 
     def __init__(self, config: ESMFoldConfig, **kwargs):
         super().__init__(**kwargs)

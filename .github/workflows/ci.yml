@@ -99,4 +99,5 @@ jobs:
           python examples/drug_discovery_campaign.py
           python examples/geneformer_quickstart.py
           python examples/scgpt_quickstart.py
+          python examples/hub_and_lora_quickstart.py
 

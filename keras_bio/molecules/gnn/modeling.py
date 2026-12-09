@@ -14,6 +14,7 @@ from keras_bio.molecules.featurizer import (
     collate_molecular_graphs,
     smiles_to_graph,
 )
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.molecules.gnn.config import EGNNConfig, MPNNConfig, SchNetConfig
 from keras_bio.molecules.gnn.layers import (
     EGNNLayer,
@@ -52,13 +53,16 @@ def _masked_pool(
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class EGNNModel(keras.Model):
+class EGNNModel(KerasBioHubMixin, keras.Model):
     """3D E(n)-Equivariant Graph Neural Network for molecular property & geometry modeling.
 
     Scalar outputs (`graph_embedding`, `predictions`) are strictly **E(3)-invariant**
     and permutation-invariant; updated coordinates (`coords`) are strictly
     **E(3)-equivariant** under arbitrary 3D rotations, reflections, and translations.
     """
+
+    CONFIG_CLASS = EGNNConfig
+    DEFAULT_PRETRAINED_PRESET = None
 
     def __init__(self, config: Optional[EGNNConfig] = None, **kwargs: Any):
         if config is None:
@@ -132,13 +136,16 @@ class EGNNModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class SchNetModel(keras.Model):
+class SchNetModel(KerasBioHubMixin, keras.Model):
     """SchNet 3D E(3)-invariant continuous-filter convolutional neural network.
 
     Takes `atomic_numbers`, `coords`, and optional `node_mask`, producing
     strictly E(3)-invariant and permutation-invariant molecular embeddings and
     quantum/physicochemical property predictions.
     """
+
+    CONFIG_CLASS = SchNetConfig
+    DEFAULT_PRETRAINED_PRESET = None
 
     def __init__(self, config: Optional[SchNetConfig] = None, **kwargs: Any):
         if config is None:
@@ -218,8 +225,11 @@ class SchNetModel(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class MPNNModel(keras.Model):
+class MPNNModel(KerasBioHubMixin, keras.Model):
     """2D Edge-Conditioned Message Passing Neural Network for SMILES molecular graphs."""
+
+    CONFIG_CLASS = MPNNConfig
+    DEFAULT_PRETRAINED_PRESET = None
 
     def __init__(self, config: Optional[MPNNConfig] = None, **kwargs: Any):
         if config is None:

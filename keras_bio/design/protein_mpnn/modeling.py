@@ -18,6 +18,7 @@ from keras_bio.design.protein_mpnn.alphabet import (
     decode_sequence,
 )
 from keras_bio.design.protein_mpnn.config import ProteinMPNNConfig
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.design.protein_mpnn.layers import (
     DecLayer,
     EncLayer,
@@ -74,13 +75,16 @@ def _build_order_masks(decoding_order, e_idx, mask):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ProteinMPNNModel(keras.Model):
+class ProteinMPNNModel(KerasBioHubMixin, keras.Model):
     """ProteinMPNN structure-conditioned protein sequence design model.
 
     Given 3D backbone coordinates `X` of shape `[B, L, 4, 3]` (`[N, CA, C, O]`),
     encodes the local k-NN geometric graph and autoregressively decodes amino
     acid probabilities conditioned on backbone geometry and fixed residues.
     """
+
+    CONFIG_CLASS = ProteinMPNNConfig
+    DEFAULT_PRETRAINED_PRESET = "v_48_020"
 
     def __init__(self, config: ProteinMPNNConfig, **kwargs: Any):
         super().__init__(**kwargs)

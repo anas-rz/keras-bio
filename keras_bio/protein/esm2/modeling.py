@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 import keras
 from keras import layers, ops
 
+from keras_bio.hub import KerasBioHubMixin
 from keras_bio.protein.esm2.config import ESM2Config
 from keras_bio.protein.esm2.layers import (
     ESM2ClassificationHead,
@@ -43,13 +44,16 @@ Tuple_inputs = Any
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ESM2Model(keras.Model):
+class ESM2Model(KerasBioHubMixin, keras.Model):
     """ESM-2 Transformer Encoder backbone with RoPE and contact prediction head.
 
     Args:
         config: Optional ESM2Config instance. If not provided, defaults to
             ESM-2 8M preset (`esm2_t6_8M_UR50D`).
     """
+
+    CONFIG_CLASS = ESM2Config
+    DEFAULT_PRETRAINED_PRESET = "esm2_t6_8m"
 
     def __init__(self, config: Optional[ESM2Config] = None, **kwargs: Any):
         if config is None:
@@ -330,8 +334,11 @@ class ESM2Model(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ESM2ForMaskedLM(keras.Model):
+class ESM2ForMaskedLM(KerasBioHubMixin, keras.Model):
     """ESM-2 model with Masked Language Modeling (MLM) head."""
+
+    CONFIG_CLASS = ESM2Config
+    DEFAULT_PRETRAINED_PRESET = "esm2_t6_8m"
 
     def __init__(self, config: Optional[ESM2Config] = None, **kwargs: Any):
         if config is None:
@@ -408,8 +415,11 @@ class ESM2ForMaskedLM(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ESM2ForSequenceClassification(keras.Model):
+class ESM2ForSequenceClassification(KerasBioHubMixin, keras.Model):
     """ESM-2 model with sequence-level classification head."""
+
+    CONFIG_CLASS = ESM2Config
+    DEFAULT_PRETRAINED_PRESET = "esm2_t6_8m"
 
     def __init__(
         self,
@@ -468,8 +478,11 @@ class ESM2ForSequenceClassification(keras.Model):
 
 
 @keras.saving.register_keras_serializable(package="keras_bio")
-class ESM2ForTokenClassification(keras.Model):
+class ESM2ForTokenClassification(KerasBioHubMixin, keras.Model):
     """ESM-2 model with token/residue-level classification head."""
+
+    CONFIG_CLASS = ESM2Config
+    DEFAULT_PRETRAINED_PRESET = "esm2_t6_8m"
 
     def __init__(
         self,
