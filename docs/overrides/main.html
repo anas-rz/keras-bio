@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block announce %}
+<div class="kb-announce-bar">
+  <span class="kb-announce-pill">
+    <span class="kb-announce-dot" aria-hidden="true"></span>
+    FREE FOR A LIMITED TIME
+  </span>
+  <span class="kb-announce-copy">
+    <strong>50-Page General BioML Guide for ML Engineers</strong>
+    <span class="kb-announce-sep">&middot;</span>
+    <span class="kb-announce-sub">Framework-agnostic: biology, 3D folding, GNNs &amp; DBTL</span>
+  </span>
+  <span class="kb-announce-actions">
+    <a class="kb-announce-btn" href="{{ 'assets/downloads/keras-bio-bioml-guide.pdf' | url }}" download="keras-bio-bioml-guide.pdf">
+      Download Free PDF &darr;
+    </a>
+    <a class="kb-announce-link" href="{{ 'guides/bioml_ebook/' | url }}">
+      Preview Chapters &rarr;
+    </a>
+  </span>
+</div>
+{% endblock %}

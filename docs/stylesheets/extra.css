@@ -409,3 +409,224 @@ code, kbd, pre {
   background: linear-gradient(135deg, rgba(208, 0, 0, 0.04) 0%, rgba(255, 123, 0, 0.04) 100%);
   margin: 1.5rem 0;
 }
+
+/* Site-wide Top Announcement Banner (Free 50-Page BioML PDF Guide) */
+.md-banner {
+  background: linear-gradient(95deg, #0b1120 0%, #1b1224 45%, #3b0d14 100%);
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(251, 146, 60, 0.35);
+}
+
+.md-banner__inner {
+  margin: 0 auto;
+  padding: 0.48rem 1rem;
+  max-width: 86rem;
+}
+
+.kb-announce-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.kb-announce-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #ea580c 100%);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+  white-space: nowrap;
+}
+
+.kb-announce-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.35);
+  animation: kbPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes kbPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.kb-announce-copy {
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.kb-announce-copy strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.kb-announce-sep {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+.kb-announce-sub {
+  color: #cbd5e1;
+}
+
+.kb-announce-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.kb-announce-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #991b1b !important;
+  font-weight: 800;
+  font-size: 0.72rem;
+  text-decoration: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kb-announce-btn:hover {
+  background: #fef2f2;
+  color: #7f1d1d !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+.kb-announce-link {
+  color: #fdba74 !important;
+  font-weight: 600;
+  font-size: 0.73rem;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(253, 186, 116, 0.55);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.kb-announce-link:hover {
+  color: #ffffff !important;
+  border-bottom-color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .kb-announce-sub,
+  .kb-announce-sep {
+    display: none;
+  }
+}
+
+/* Free 50-Page Ebook Showcase Card */
+.ebook-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 2.2rem;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #0b1120 0%, #151e34 55%, #2a1019 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(251, 146, 60, 0.32);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  margin: 1rem 0 2rem 0;
+}
+
+.ebook-hero h2 {
+  color: #ffffff !important;
+  margin-top: 0.5rem !important;
+  border: none !important;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.ebook-hero p {
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.ebook-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.4rem 0;
+}
+
+.ebook-meta-chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+
+.ebook-cover-mock {
+  background: linear-gradient(155deg, #0f172a 0%, #1e293b 65%, #3b111c 100%);
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  border-left: 6px solid #dc2626;
+  border-radius: 10px;
+  padding: 1.5rem 1.4rem;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.ebook-cover-mock .ebook-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fb923c;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ebook-cover-mock .ebook-book-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.18;
+  margin: 0.5rem 0 0.6rem 0;
+}
+
+.ebook-cover-mock .ebook-book-sub {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.ebook-cover-mock .ebook-book-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  padding-top: 0.7rem;
+}
+
+@media (max-width: 820px) {
+  .ebook-hero {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
+  }
+}

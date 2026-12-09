@@ -6,6 +6,7 @@
   </div>
   <div class="hero-buttons">
     <a href="tracks/beginner/" class="btn-primary">Start Beginner Track (60s)</a>
+    <a href="guides/bioml_ebook/" class="btn-secondary">Free 50-Page BioML PDF &darr;</a>
     <a href="applications/" class="btn-secondary">Explore Applications</a>
     <a href="comparison/" class="btn-secondary">Compare vs. Industry</a>
     <a href="https://huggingface.co/anasrz" class="btn-secondary">Live Pretrained Hub</a>
