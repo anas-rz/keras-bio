@@ -100,6 +100,9 @@ nav:
       - ChemBERTa: models/molecules/chemberta.md
       - MolFormer: models/molecules/molformer.md
       - 3D/2D GNNs & Drug Discovery DBTL: models/molecules/gnn_and_dbtl.md
+  - Single-Cell Omics:
+      - Geneformer: models/singlecell/geneformer.md
+      - scGPT: models/singlecell/scgpt.md
   - 3D Structure Models:
       - ESMFold: models/structure/esmfold.md
   - Protein Design:
@@ -111,5 +114,6 @@ nav:
       - Protein: api/protein.md
       - DNA: api/dna.md
       - Molecules: api/molecules.md
+      - Single-Cell: api/singlecell.md
       - Structure: api/structure.md
       - Design: api/design.md

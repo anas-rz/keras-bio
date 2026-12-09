@@ -96,4 +96,6 @@ jobs:
           python examples/chemberta_quickstart.py
           python examples/molformer_quickstart.py
           python examples/drug_discovery_campaign.py
+          python examples/geneformer_quickstart.py
+          python examples/scgpt_quickstart.py
 
