@@ -19,7 +19,9 @@ from keras_bio.structure.io import (
 )
 from keras_bio.structure.metrics import (
     compute_clash_score,
+    compute_interface_metrics,
     compute_rmsd,
+    compute_secondary_structure,
     compute_sequence_recovery,
     compute_tm_score,
     kabsch_align,
@@ -172,3 +174,35 @@ def test_sequence_recovery():
     assert compute_sequence_recovery("ACDEF", "ACGGG") == pytest.approx(0.4)
     mask = np.array([1.0, 1.0, 0.0, 0.0, 0.0], dtype=np.float32)
     assert compute_sequence_recovery("ACDEF", "ACGGG", mask=mask) == 1.0
+
+
+def test_secondary_structure_on_real_1crn_or_helix():
+    cache_path = os.path.expanduser("~/.keras/keras_bio/pdb_cache/1CRN.pdb")
+    if os.path.isfile(cache_path):
+        prot = load_pdb(cache_path)
+        bb, mask = extract_backbone_coords(prot)
+        ss = compute_secondary_structure(bb, mask=mask)
+        assert len(ss["ss_string"]) == bb.shape[0]
+        # Crambin (1CRN) has ~40% alpha-helix and ~10-20% beta-strand
+        assert ss["helix_fraction"] > 0.25
+        assert ss["strand_fraction"] > 0.05
+        assert ss["helix_fraction"] + ss["strand_fraction"] + ss["coil_fraction"] == pytest.approx(1.0)
+    else:
+        # Fallback synthetic backbone shape test
+        ca = _make_helix_coords(12)
+        bb = np.stack([ca - 0.5, ca, ca + 0.5, ca + 1.0], axis=1)
+        ss = compute_secondary_structure(bb)
+        assert len(ss["ss_string"]) == 12
+
+
+def test_interface_metrics():
+    chain_a = np.array([[0.0, 0.0, 0.0], [3.8, 0.0, 0.0], [7.6, 0.0, 0.0]], dtype=np.float32)
+    chain_b = np.array([[0.0, 5.0, 0.0], [3.8, 5.0, 0.0], [20.0, 20.0, 20.0]], dtype=np.float32)
+    ca = np.concatenate([chain_a, chain_b], axis=0)
+    chain_ids = np.array([0, 0, 0, 1, 1, 1], dtype=np.int32)
+    pae = np.full((6, 6), 4.5, dtype=np.float32)
+
+    iface = compute_interface_metrics(ca, chain_ids, pae=pae, contact_cutoff=8.0)
+    assert iface["num_interface_contacts"] >= 2
+    assert iface["min_interchain_distance"] == pytest.approx(5.0, abs=1e-4)
+    assert iface["mean_ipae"] == pytest.approx(4.5, abs=1e-4)

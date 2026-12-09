@@ -1,0 +1,59 @@
+# Protein Design API Reference
+
+## Pipeline Orchestrator
+
+::: keras_bio.design.pipeline.PipelineConfig
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.pipeline.ProteinDesignPipeline
+    options:
+      show_root_heading: true
+
+---
+
+## Inverse Folding (ProteinMPNN)
+
+::: keras_bio.design.protein_mpnn.config.ProteinMPNNConfig
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.protein_mpnn.modeling.ProteinMPNNModel
+    options:
+      show_root_heading: true
+
+---
+
+## De Novo Backbone Generation (SE(3) Frame Diffusion)
+
+::: keras_bio.design.frame_diffusion.config.FrameDiffusionConfig
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.frame_diffusion.modeling.SE3FrameDiffusionModel
+    options:
+      show_root_heading: true
+
+---
+
+## Scoring, Validation & Samplers
+
+::: keras_bio.design.scoring.compute_esm2_pll
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.scoring.score_mutations_esm2
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.scoring.filter_developability
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.validation.validate_designed_sequences
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.validation.validate_complex_binders
+    options:
+      show_root_heading: true

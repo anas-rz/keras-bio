@@ -167,7 +167,7 @@ def filter_developability(
 
 def compute_esm2_pll(
     sequence: str,
-    model,
+    model: Any,
     tokenizer: Optional[ESMTokenizer] = None,
     batch_size: int = 32,
 ) -> Dict[str, Any]:
@@ -258,7 +258,7 @@ def _parse_mutation(mut_str: str) -> List[Tuple[str, int, str]]:
 def score_mutations_esm2(
     wt_sequence: str,
     mutations: Sequence[str],
-    model,
+    model: Any,
     tokenizer: Optional[ESMTokenizer] = None,
     strategy: str = "masked_marginal",
 ) -> List[Dict[str, Any]]:

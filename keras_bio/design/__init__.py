@@ -1,10 +1,18 @@
-"""End-to-end protein design models, scoring, filters, and samplers."""
+"""End-to-end protein design models, scoring, filters, samplers, validation, and pipeline."""
 
-from keras_bio.design import frame_diffusion, protein_mpnn, samplers, scoring
+from keras_bio.design import (
+    frame_diffusion,
+    pipeline,
+    protein_mpnn,
+    samplers,
+    scoring,
+    validation,
+)
 from keras_bio.design.frame_diffusion import (
     FrameDiffusionConfig,
     SE3FrameDiffusionModel,
 )
+from keras_bio.design.pipeline import PipelineConfig, ProteinDesignPipeline
 from keras_bio.design.protein_mpnn import (
     ProteinMPNNConfig,
     ProteinMPNNModel,
@@ -19,12 +27,19 @@ from keras_bio.design.scoring import (
     filter_developability,
     score_mutations_esm2,
 )
+from keras_bio.design.validation import (
+    select_diverse_candidates,
+    validate_complex_binders,
+    validate_designed_sequences,
+)
 
 __all__ = [
     "protein_mpnn",
     "frame_diffusion",
     "scoring",
     "samplers",
+    "validation",
+    "pipeline",
     "ProteinMPNNConfig",
     "ProteinMPNNModel",
     "load_protein_mpnn_from_pt",
@@ -38,4 +53,9 @@ __all__ = [
     "cluster_sequences_by_identity",
     "esm2_gibbs_sample",
     "hallucinate_protein",
+    "validate_designed_sequences",
+    "validate_complex_binders",
+    "select_diverse_candidates",
+    "PipelineConfig",
+    "ProteinDesignPipeline",
 ]

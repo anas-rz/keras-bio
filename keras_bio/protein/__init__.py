@@ -1,6 +1,13 @@
 """Protein sequence and structure models for keras-bio."""
 
-from keras_bio.protein import esm2, prot_t5
+from keras_bio.protein import esm2, progen2, prot_t5
+from keras_bio.protein.progen2 import (
+    ProGen2Config,
+    ProGen2ForCausalLM,
+    ProGen2Model,
+    ProGen2Tokenizer,
+    load_progen2_from_hf,
+)
 from keras_bio.protein.esm2 import (
     ESM2Config,
     ESM2ForMaskedLM,
@@ -55,4 +62,11 @@ __all__ = [
     "ESM2ForTokenClassification",
     "ESMTokenizer",
     "load_esm2_from_hf",
+    # ProGen2
+    "progen2",
+    "ProGen2Config",
+    "ProGen2Model",
+    "ProGen2ForCausalLM",
+    "ProGen2Tokenizer",
+    "load_progen2_from_hf",
 ]

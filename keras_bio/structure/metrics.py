@@ -375,10 +375,148 @@ def compute_sequence_recovery(
     return float(np.sum(matches * w) / denom)
 
 
+def _dihedral_angle_deg(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray, p3: np.ndarray) -> float:
+    """Computes signed dihedral angle in degrees in [-180, 180] for 4 points."""
+    b0 = p0 - p1
+    b1 = p2 - p1
+    b2 = p3 - p2
+    b1_norm = np.linalg.norm(b1)
+    if b1_norm < 1e-8:
+        return 0.0
+    b1_u = b1 / b1_norm
+    v = b0 - np.dot(b0, b1_u) * b1_u
+    w = b2 - np.dot(b2, b1_u) * b1_u
+    x = np.dot(v, w)
+    y = np.dot(np.cross(b1_u, v), w)
+    return float(np.degrees(np.arctan2(y, x)))
+
+
+def compute_secondary_structure(
+    backbone_coords,
+    mask=None,
+) -> Dict[str, object]:
+    """Estimates 3-state secondary structure (`H` helix, `E` strand, `C` coil) from backbone geometry.
+
+    Uses Ramachandran `(phi, psi)` dihedral angles computed from `[N, CA, C, O]`
+    coordinates without requiring external DSSP binaries.
+
+    Args:
+        backbone_coords: Backbone `[N, CA, C, O]` coordinates of shape `[L, 4, 3]`.
+        mask: Optional `[L]` binary validity mask.
+
+    Returns:
+        Dictionary with `ss_string`, `helix_fraction`, `strand_fraction`,
+        `coil_fraction`, `phi` (degrees), and `psi` (degrees).
+    """
+    bb = _as_numpy_float64(backbone_coords)
+    if bb.ndim != 3 or bb.shape[1] < 3 or bb.shape[2] != 3:
+        raise ValueError(
+            f"Expected backbone_coords of shape [L, 4, 3] (or [L, 3, 3]), got {bb.shape}."
+        )
+    n = bb.shape[0]
+    valid = (
+        np.ones((n,), dtype=bool)
+        if mask is None
+        else (_as_numpy_float64(mask) > 0.5)
+    )
+
+    phi = np.full((n,), np.nan, dtype=np.float32)
+    psi = np.full((n,), np.nan, dtype=np.float32)
+    ss = ["C"] * n
+
+    for i in range(n):
+        if not valid[i]:
+            continue
+        if i > 0 and valid[i - 1]:
+            phi[i] = _dihedral_angle_deg(bb[i - 1, 2], bb[i, 0], bb[i, 1], bb[i, 2])
+        if i < n - 1 and valid[i + 1]:
+            psi[i] = _dihedral_angle_deg(bb[i, 0], bb[i, 1], bb[i, 2], bb[i + 1, 0])
+
+        if np.isfinite(phi[i]) and np.isfinite(psi[i]):
+            ph, ps = float(phi[i]), float(psi[i])
+            if -100.0 <= ph <= -30.0 and -80.0 <= ps <= -10.0:
+                ss[i] = "H"
+            elif -180.0 <= ph <= -60.0 and (ps >= 70.0 or ps <= -150.0):
+                ss[i] = "E"
+
+    denom = max(int(np.sum(valid)), 1)
+    n_h = sum(1 for i, c in enumerate(ss) if valid[i] and c == "H")
+    n_e = sum(1 for i, c in enumerate(ss) if valid[i] and c == "E")
+    n_c = denom - n_h - n_e
+
+    return {
+        "ss_string": "".join(ss),
+        "helix_fraction": float(n_h / denom),
+        "strand_fraction": float(n_e / denom),
+        "coil_fraction": float(n_c / denom),
+        "phi": phi,
+        "psi": psi,
+    }
+
+
+def compute_interface_metrics(
+    ca_coords,
+    chain_ids,
+    pae=None,
+    contact_cutoff: float = 8.0,
+) -> Dict[str, Optional[float]]:
+    """Computes protein-protein interface metrics for multi-chain complexes (binder design).
+
+    Args:
+        ca_coords: C-alpha coordinates of shape `[L, 3]`.
+        chain_ids: Integer or string chain identifier per residue of shape `[L]`.
+        pae: Optional `[L, L]` Predicted Aligned Error matrix (e.g. from ESMFold).
+        contact_cutoff: C-alpha contact distance threshold in Angstroms (default `8.0`).
+
+    Returns:
+        Dictionary with `num_interface_contacts`, `interface_residue_count`,
+        `min_interchain_distance`, and `mean_ipae` (if `pae` provided).
+    """
+    ca = _as_numpy_float64(ca_coords)
+    chains = np.asarray(chain_ids).reshape(-1)
+    if ca.ndim != 2 or ca.shape[1] != 3 or ca.shape[0] != chains.shape[0]:
+        raise ValueError(
+            f"Mismatched ca_coords {ca.shape} and chain_ids {chains.shape}."
+        )
+
+    inter_mask = chains[:, None] != chains[None, :]
+    if not np.any(inter_mask):
+        return {
+            "num_interface_contacts": 0,
+            "interface_residue_count": 0,
+            "min_interchain_distance": None,
+            "mean_ipae": None,
+        }
+
+    diff = ca[:, None, :] - ca[None, :, :]
+    dist = np.sqrt(np.sum(diff ** 2, axis=-1))
+
+    upper_inter = np.triu(inter_mask, k=1)
+    contacts = upper_inter & (dist <= float(contact_cutoff))
+    num_contacts = int(np.sum(contacts))
+    idx_a, idx_b = np.where(contacts)
+    iface_res = len(set(idx_a.tolist()) | set(idx_b.tolist()))
+    min_dist = float(np.min(dist[upper_inter]))
+
+    mean_ipae = None
+    if pae is not None:
+        pae_arr = _as_numpy_float64(pae)
+        mean_ipae = float(np.mean(pae_arr[inter_mask]))
+
+    return {
+        "num_interface_contacts": num_contacts,
+        "interface_residue_count": iface_res,
+        "min_interchain_distance": min_dist,
+        "mean_ipae": mean_ipae,
+    }
+
+
 __all__ = [
     "kabsch_align",
     "compute_rmsd",
     "compute_tm_score",
     "compute_clash_score",
     "compute_sequence_recovery",
+    "compute_secondary_structure",
+    "compute_interface_metrics",
 ]

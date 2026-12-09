@@ -27,6 +27,7 @@ from keras_bio.design.protein_mpnn.layers import (
 )
 from keras_bio.structure.io import (
     extract_backbone_coords,
+    parse_pdb_chains,
     pdb_to_protein,
     protein_to_sequence,
 )
@@ -594,6 +595,128 @@ class ProteinMPNNModel(keras.Model):
             "recovery": recoveries,
             "backbone_coords": bb_coords,
             "mask": bb_mask,
+        }
+
+    def design_multichain_from_pdb(
+        self,
+        pdb_str_or_path: str,
+        design_chains: Sequence[str],
+        fixed_chains: Optional[Sequence[str]] = None,
+        num_samples: int = 1,
+        temperature: float = 0.1,
+        omit_aas: str = "X",
+        seed: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Multi-chain inverse folding (e.g. binder design conditioned on a fixed target chain).
+
+        Args:
+            pdb_str_or_path: Multi-chain PDB file path or raw PDB string.
+            design_chains: Chain IDs to design (e.g. `["B"]`).
+            fixed_chains: Optional chain IDs to hold fixed as structural/sequence context
+                (defaults to all chains in the PDB not in `design_chains`).
+            num_samples: Number of binder sequences to sample in parallel.
+            temperature: Sampling temperature.
+            omit_aas: Amino acids to disallow during sampling.
+            seed: Optional RNG seed.
+
+        Returns:
+            Dictionary with `designed_chain_sequences` (per-sample dict of chain_id -> seq),
+            `fixed_chain_sequences`, `full_sequences`, `scores`, `chain_ids`,
+            `backbone_coords`, and `mask`.
+        """
+        chains_map = parse_pdb_chains(pdb_str_or_path)
+        design_set = set(design_chains)
+        missing = design_set - set(chains_map.keys())
+        if missing:
+            raise KeyError(
+                f"Design chain(s) {sorted(missing)} not found in PDB. Available: {list(chains_map.keys())}"
+            )
+
+        if fixed_chains is None:
+            ordered_cids = [c for c in chains_map if c not in design_set] + [
+                c for c in design_chains if c in chains_map
+            ]
+        else:
+            ordered_cids = list(fixed_chains) + [
+                c for c in design_chains if c not in fixed_chains
+            ]
+
+        bb_list, mask_list, cm_list, s_list, res_idx_list, chain_enc_list = (
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+        )
+        chain_slices: Dict[str, tuple[int, int]] = {}
+        fixed_seqs: Dict[str, str] = {}
+        cursor = 0
+        res_offset = 0
+
+        for c_num, cid in enumerate(ordered_cids, start=1):
+            prot = chains_map[cid]
+            bb, bm = extract_backbone_coords(prot)
+            L_c = bb.shape[0]
+            s_c = af2_aatype_to_mpnn_tokens(prot.aatype)
+            is_design = cid in design_set
+
+            bb_list.append(bb)
+            mask_list.append(bm)
+            cm_list.append(
+                np.ones((L_c,), dtype=np.float32)
+                if is_design
+                else np.zeros((L_c,), dtype=np.float32)
+            )
+            s_list.append(s_c)
+            res_idx_list.append(
+                np.arange(res_offset, res_offset + L_c, dtype=np.int32)
+            )
+            chain_enc_list.append(np.full((L_c,), c_num, dtype=np.int32))
+            chain_slices[cid] = (cursor, cursor + L_c)
+            if not is_design:
+                fixed_seqs[cid] = protein_to_sequence(prot)
+
+            cursor += L_c
+            res_offset += L_c + 100  # standard ProteinMPNN inter-chain offset
+
+        bb_all = np.concatenate(bb_list, axis=0)
+        mask_all = np.concatenate(mask_list, axis=0)
+        cm_all = np.concatenate(cm_list, axis=0)
+        s_all = np.concatenate(s_list, axis=0)
+        res_idx_all = np.concatenate(res_idx_list, axis=0)
+        chain_enc_all = np.concatenate(chain_enc_list, axis=0)
+
+        sample_out = self.sample(
+            X=ops.convert_to_tensor(np.repeat(bb_all[None, ...], num_samples, axis=0)),
+            S_true=ops.convert_to_tensor(np.repeat(s_all[None, ...], num_samples, axis=0)),
+            mask=ops.convert_to_tensor(np.repeat(mask_all[None, ...], num_samples, axis=0)),
+            chain_mask=ops.convert_to_tensor(np.repeat(cm_all[None, ...], num_samples, axis=0)),
+            residue_idx=ops.convert_to_tensor(np.repeat(res_idx_all[None, ...], num_samples, axis=0)),
+            chain_encoding_all=ops.convert_to_tensor(
+                np.repeat(chain_enc_all[None, ...], num_samples, axis=0)
+            ),
+            temperature=temperature,
+            omit_aas=omit_aas,
+            seed=seed,
+        )
+
+        designed_chain_seqs = []
+        for full_seq in sample_out["sequences"]:
+            per_chain = {}
+            for cid in design_chains:
+                st, en = chain_slices[cid]
+                per_chain[cid] = full_seq[st:en]
+            designed_chain_seqs.append(per_chain)
+
+        return {
+            "designed_chain_sequences": designed_chain_seqs,
+            "fixed_chain_sequences": fixed_seqs,
+            "full_sequences": sample_out["sequences"],
+            "scores": ops.convert_to_numpy(sample_out["scores"]),
+            "chain_slices": chain_slices,
+            "backbone_coords": bb_all,
+            "mask": mask_all,
         }
 
     def get_config(self) -> Dict[str, Any]:

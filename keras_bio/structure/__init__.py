@@ -14,7 +14,9 @@ from keras_bio.structure.io import (
 )
 from keras_bio.structure.metrics import (
     compute_clash_score,
+    compute_interface_metrics,
     compute_rmsd,
+    compute_secondary_structure,
     compute_sequence_recovery,
     compute_tm_score,
     kabsch_align,
@@ -40,4 +42,6 @@ __all__ = [
     "compute_tm_score",
     "compute_clash_score",
     "compute_sequence_recovery",
+    "compute_secondary_structure",
+    "compute_interface_metrics",
 ]
