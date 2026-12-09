@@ -2,7 +2,7 @@
 
 __version__ = "0.1.0"
 
-from keras_bio import design, dna, protein, structure
+from keras_bio import design, dna, molecules, protein, structure
 
-__all__ = ["__version__", "design", "dna", "protein", "structure"]
+__all__ = ["__version__", "design", "dna", "molecules", "protein", "structure"]
 

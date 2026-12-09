@@ -96,6 +96,8 @@ nav:
   - DNA Models:
       - DNABERT: models/dna/dnabert.md
       - HyenaDNA: models/dna/hyenadna.md
+  - Molecular Models:
+      - ChemBERTa: models/molecules/chemberta.md
   - 3D Structure Models:
       - ESMFold: models/structure/esmfold.md
   - Protein Design:
@@ -106,5 +108,6 @@ nav:
   - API Reference:
       - Protein: api/protein.md
       - DNA: api/dna.md
+      - Molecules: api/molecules.md
       - Structure: api/structure.md
       - Design: api/design.md

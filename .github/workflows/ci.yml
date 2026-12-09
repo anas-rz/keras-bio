@@ -93,4 +93,5 @@ jobs:
           python examples/protein_design_quickstart.py
           python examples/progen2_quickstart.py
           python examples/enzyme_engineering_campaign.py
+          python examples/chemberta_quickstart.py
 
