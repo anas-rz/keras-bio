@@ -479,6 +479,8 @@ def _ensure_model_built(model: keras.Model) -> None:
     elif cls_name == "ESMFoldModel":
         L = 4
         model(ops.zeros((1, L), dtype="int32"), training=False)
+    elif cls_name.startswith("ScGPT"):
+        model.build({"gene_ids": (None, 8), "values": (None, 8)})
     elif cls_name.startswith("ProtT5"):
         dummy = {
             "input_ids": ops.zeros((1, 4), dtype="int32"),

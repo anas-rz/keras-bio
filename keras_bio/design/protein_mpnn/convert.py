@@ -15,10 +15,10 @@ _OFFICIAL_WEIGHT_URLS: Dict[str, str] = {
     "v_48_010": "https://github.com/dauparas/ProteinMPNN/raw/main/vanilla_model_weights/v_48_010.pt",
     "v_48_020": "https://github.com/dauparas/ProteinMPNN/raw/main/vanilla_model_weights/v_48_020.pt",
     "v_48_030": "https://github.com/dauparas/ProteinMPNN/raw/main/vanilla_model_weights/v_48_030.pt",
-    "s_48_002": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/s_48_002.pt",
-    "s_48_010": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/s_48_010.pt",
-    "s_48_020": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/s_48_020.pt",
-    "s_48_030": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/s_48_030.pt",
+    "s_48_002": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/v_48_002.pt",
+    "s_48_010": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/v_48_010.pt",
+    "s_48_020": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/v_48_020.pt",
+    "s_48_030": "https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/v_48_030.pt",
 }
 
 
