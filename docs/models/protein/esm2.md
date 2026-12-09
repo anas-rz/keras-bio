@@ -21,16 +21,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    SEQ["Amino Acid Sequence<br/>'MKTVRQ...'"] --> TOK["ESMTokenizer<br/>&lt;cls&gt; ... &lt;eos&gt;"]
-    TOK --> EMB["Token Embedding"]
-    EMB --> LAYERS["N× Pre-LN Transformer Layers<br/>Multi-Head Attention + RoPE"]
-    LAYERS --> LN["Final LayerNorm"]
-    LN --> H1["LM Head (MLM / Zero-Shot PLL)"]
-    LN --> H2["Contact Head (Attention Maps + APC)"]
-    LN --> H3["Sequence / Token Classifier + LoRA"]
-```
+![ESM-2 Architecture Diagram](../../assets/diagrams/model_esm2.svg)
 
 ---
 

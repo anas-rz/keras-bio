@@ -203,15 +203,15 @@ code, kbd, pre {
   color: var(--md-default-fg-color--light);
 }
 
-/* Interactive Mermaid diagram frame */
-.md-typeset .mermaid {
-  padding: 1.25rem;
-  border-radius: 12px;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color--light);
-  margin: 1.5rem 0;
-  text-align: center;
-  overflow-x: auto;
+/* Custom SVG architecture & workflow diagrams */
+.md-typeset img[src$=".svg"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.22);
 }
 
 /* Learning track badges */

@@ -10,13 +10,7 @@
 
 ## Interactive Workflow: 3D/2D GNNs &amp; Drug Discovery DBTL
 
-```mermaid
-flowchart LR
-    IN["SMILES · V2000 SDF · XYZ"] --> FEAT["Zero-Dep Featurizer<br/>Atom Z · Bonds · 3D Coords"]
-    FEAT --> GNN["3D/2D Graph Encoders<br/>EGNN (E(3)-Equivariant)<br/>SchNet (Continuous Filter) · MPNN"]
-    GNN --> MC["MedChem Screening<br/>QED · Lipinski Ro5 · PAINS"]
-    MC --> DBTL["DrugDiscoveryCampaign<br/>Ensemble Surrogate → Pareto +<br/>Tanimoto Diverse Lead Library"]
-```
+![3D/2D Molecular GNNs & Drug Discovery DBTL Workflow](../../assets/diagrams/model_gnn_dbtl.svg)
 
 ---
 

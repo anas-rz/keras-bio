@@ -15,13 +15,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    DNA["DNA Sequence<br/>'ATCGATCG...'"] --> KMER["Sliding k-mer Tokenizer<br/>(k=3..6 Overlapping Tokens)"]
-    KMER --> EMB["Word + Position + Type Embeddings"]
-    EMB --> ENC["12× Bidirectional BERT Blocks<br/>Multi-Head Self-Attention + GELU FFN"]
-    ENC --> HEADS["Promoter / Splice / TFBS Classifier<br/>or Masked k-mer LM Head"]
-```
+![DNABERT Architecture Diagram](../../assets/diagrams/model_dnabert.svg)
 
 ---
 

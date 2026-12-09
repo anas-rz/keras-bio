@@ -18,14 +18,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    CNT["scRNA-seq Count Matrix<br/>(Cells × Genes)"] --> NORM["Library Norm (10k) ÷<br/>Corpus Gene Medians"]
-    NORM --> RANK["Descending Rank-Value<br/>Gene Token Sequence"]
-    RANK --> BERT["6–20× BERT Encoder<br/>(25,426 Gene Vocab)"]
-    BERT --> OUT1["Cell-State Embeddings<br/>&amp; Cell-Type Classifier"]
-    BERT --> OUT2["In Silico Gene Knockout<br/>(Delete / Shift Gene Rank)"]
-```
+![Geneformer Architecture Diagram](../../assets/diagrams/model_geneformer.svg)
 
 ---
 

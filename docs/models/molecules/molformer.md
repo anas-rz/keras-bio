@@ -20,13 +20,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    SM["SMILES String"] --> TOK["MolFormerTokenizer<br/>2,362-Token Schwaller Regex"]
-    TOK --> ENC["12× MoLFormer Layers<br/>RoPE + O(N) Orthogonal Random<br/>Feature Linear Attention"]
-    ENC --> POOL["Masked Mean Pooling"]
-    POOL --> HEAD["Molecular Embeddings / MLM /<br/>Residual MLP Classifier + LoRA"]
-```
+![MoLFormer-XL Architecture Diagram](../../assets/diagrams/model_molformer.svg)
 
 ---
 

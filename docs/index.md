@@ -14,7 +14,7 @@
 
 <div class="stat-strip">
   <div><strong>14</strong><span>model families (37 classes)</span></div>
-  <div><strong>21+</strong><span>native HF weights live</span></div>
+  <div><strong>22</strong><span>native HF weights live</span></div>
   <div><strong>&lt; 1e-4</strong><span>verified PyTorch parity</span></div>
   <div><strong>3</strong><span>backends, zero lock-in</span></div>
   <div><strong>0</strong><span>mandatory CUDA/PyTorch deps</span></div>
@@ -46,46 +46,7 @@ Every design choice in <code>keras-bio</code> maximizes your scientific outcome 
 
 ## Interactive Architecture: The Full BioML Stack
 
-```mermaid
-flowchart TB
-    subgraph INPUTS["Biological Modalities (Zero-Dep Parsers)"]
-        P_IN["Protein Sequences<br/>FASTA / AA Strings"]
-        S_IN["3D Structures &amp; Ligands<br/>PDB / mmCIF + HETATM"]
-        D_IN["Genomic DNA<br/>Up to 1M bp"]
-        M_IN["Small Molecules &amp; Drugs<br/>SMILES / SDF / XYZ"]
-        C_IN["Single-Cell Omics<br/>Count Matrices / Rank Tokens"]
-    end
-
-    subgraph MODELS["14 Foundation Model Families (One Keras 3 API)"]
-        P_MOD["ESM-2 · ProtT5 · ProGen2"]
-        S_MOD["ESMFold · SE(3) FrameDiff<br/>ProteinMPNN · LigandMPNN"]
-        D_MOD["DNABERT · HyenaDNA"]
-        M_MOD["ChemBERTa · MolFormer<br/>EGNN · SchNet · MPNN"]
-        C_MOD["Geneformer · scGPT"]
-    end
-
-    subgraph ADAPT["Hub, LoRA &amp; Closed-Loop Engineering"]
-        HUB["Keras-Bio Hub (anasrz/keras-bio-*)<br/>pretrained=True · pull() · push_to_hub()"]
-        LORA["Native Multi-Backend LoRA<br/>enable_lora() · merge_lora()"]
-        DBTL["Closed-Loop DBTL Campaigns<br/>Ensemble Surrogates · Pareto Lead Selection"]
-    end
-
-    subgraph BACKENDS["Write Once, Run Everywhere"]
-        B1["JAX / XLA / TPU"]
-        B2["PyTorch / CUDA"]
-        B3["TensorFlow / Serving"]
-    end
-
-    P_IN --> P_MOD
-    S_IN --> S_MOD
-    D_IN --> D_MOD
-    M_IN --> M_MOD
-    C_IN --> C_MOD
-
-    P_MOD & S_MOD & D_MOD & M_MOD & C_MOD --> HUB
-    HUB --> LORA --> DBTL
-    DBTL --> B1 & B2 & B3
-```
+![Keras-Bio Full-Stack Architecture](assets/diagrams/stack_overview.svg)
 
 ---
 
@@ -181,7 +142,7 @@ Whether you are writing your first biological ML script today or deploying close
 | Pillar | What You Get Out of the Box | Eliminated Pain |
 | :--- | :--- | :--- |
 | **14 Model Families (37 Classes)** | ESM-2, ProtT5, ProGen2, DNABERT, HyenaDNA, ESMFold, SE(3) FrameDiff, ProteinMPNN, LigandMPNN, ChemBERTa, MolFormer, EGNN/SchNet/MPNN, Geneformer, scGPT | No more stitching 12 incompatible research repos |
-| **21+ Live Native Hub Checkpoints** | Pre-converted, parity-verified `.weights.h5` hosted at `anasrz/keras-bio-*` | No downloading PyTorch or running conversion scripts |
+| **22 Live Native Hub Checkpoints** | Pre-converted, parity-verified `.weights.h5` hosted at `anasrz/keras-bio-*` | No downloading PyTorch or running conversion scripts |
 | **Multi-Backend LoRA &amp; Hub API** | `pretrained=True`, `enable_lora()`, `merge_lora()`, `save_pretrained()`, `push_to_hub()` | No PEFT/CUDA version wars; push 2 MB adapters to your own HF repo |
 | **Zero-Dep Bio I/O** | PDB &amp; mmCIF parsers/writers, HETATM ligand/metal extraction, V2000 SDF &amp; XYZ readers, pure-Python tokenizers | No mandatory Biopython, RDKit, or OpenBabel install blockers |
 | **Closed-Loop DBTL Engines** | Cradle-style `ProteinEngineeringCampaign` (enzymes, antibodies, binders) + `DrugDiscoveryCampaign` (QED/Ro5/PAINS, Pareto diversity) | From raw model scores straight to wet-lab-ready candidate libraries |

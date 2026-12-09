@@ -2,37 +2,7 @@
 
 `keras-bio` unifies six major areas of computational biology behind one multi-backend Keras 3 API. Below is a comprehensive catalog of production and research applications you can build immediately — with the exact `keras-bio` modules and end-to-end workflow for each.
 
-```mermaid
-mindmap
-  root((Keras-Bio<br/>Applications))
-    Biologics &amp; Antibodies
-      Affinity Maturation
-      Humanization &amp; Liability Removal
-      De Novo Binder Design
-      Developability Filtering
-    Industrial Enzymes
-      Catalytic Pocket Redesign
-      Metalloenzyme Engineering
-      Thermostability Optimization
-      Multi-Round DBTL Campaigns
-    Small-Molecule Drugs
-      ADMET &amp; Toxicity Screening
-      Hit-to-Lead DBTL
-      3D Conformer Scoring (E(3))
-      Virtual Screening &amp; PAINS
-    Genomics &amp; Gene Therapy
-      Promoter &amp; Enhancer Design
-      Splice-Site &amp; Variant Effect
-      1M-bp Regulatory Modeling
-    Single-Cell &amp; Target ID
-      Cell-Type Annotation
-      In Silico Gene Knockouts
-      Perturbation Response Prediction
-    Structural Biology
-      Fast Sequence-to-3D Folding
-      mmCIF &amp; PDB Complex Parsing
-      Self-Consistency Validation
-```
+![Six Life-Science Verticals Powered by Keras-Bio](assets/diagrams/applications_map.svg)
 
 ---
 
@@ -45,14 +15,7 @@ mindmap
 | **Multi-Chain Binder Design** | `SE3FrameDiffusionModel` → `ProteinMPNNModel` → `validate_complex_binders` | Designs novel binder backbones &amp; sequences against target chains with `iPAE`, `scRMSD`, and interface contact scoring |
 | **Zero-Shot Mutation Scanning** | `score_mutations_esm2` + `ProtT5EncoderModel` | Ranks thousands of point mutations before running a single wet-lab assay |
 
-```mermaid
-flowchart LR
-    T["Target Antigen (.cif/.pdb)"] --> D["Backbone / CDR Sampling<br/>SE3FrameDiffusion · ESM2 Gibbs"]
-    D --> IF["Sequence Design<br/>ProteinMPNN (Multi-Chain)"]
-    IF --> DEV["Developability &amp; Liability Scan<br/>scan_sequence_liabilities()"]
-    DEV --> VAL["Forward Folding Validation<br/>ESMFold + iPAE + scRMSD"]
-    VAL --> DNA["Codon-Optimized DNA<br/>reverse_translate_to_dna()"]
-```
+![Antibody & Therapeutic Binder Design Workflow](assets/diagrams/biologics_workflow.svg)
 
 ---
 

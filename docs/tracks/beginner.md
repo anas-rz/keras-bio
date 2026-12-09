@@ -10,19 +10,7 @@ New to biological machine learning? You don't need a PhD in structural biology, 
 
 Every biological object maps cleanly to a standard tensor representation in `keras-bio`:
 
-```mermaid
-flowchart LR
-    A["Biology Input"] --> B["Zero-Dep Tokenizer / Parser"]
-    B --> C["Keras 3 Foundation Model<br/>(TF · PyTorch · JAX)"]
-    C --> D["Actionable Output"]
-
-    subgraph EXAMPLES["What Flows Through"]
-        E1["Protein 'MKTII...' → int32 tokens → ESM-2 → 320-D embedding / fitness score"]
-        E2["DNA 'ACGT...' → single-nt / k-mer tokens → HyenaDNA → promoter probability"]
-        E3["Drug SMILES 'CC(=O)O...' → BPE tokens → ChemBERTa → 200 ADMET properties"]
-        E4["3D Complex (.cif / .pdb) → (N,CA,C,O) + HETATM → LigandMPNN → designed sequences"]
-    end
-```
+![Mental Model: How Biology Becomes Tensors](../assets/diagrams/beginner_mental_model.svg)
 
 ---
 
@@ -138,13 +126,7 @@ print("Predictions shape (molecules x properties):", preds.shape)  # (3, 200)
 
 ## What You Just Accomplished
 
-```mermaid
-flowchart LR
-    S1["Step 1<br/>Install + Pick Backend"] --> S2["Step 2<br/>Protein Embeddings &amp;<br/>Zero-Shot Mutations"]
-    S2 --> S3["Step 3<br/>200 Drug Properties<br/>from SMILES"]
-    S3 --> S4["Step 4<br/>DNA Embeddings &amp;<br/>3D Structure Export"]
-    S4 --> NEXT["Next: Intermediate Track<br/>LoRA, Hub &amp; LigandMPNN"]
-```
+![10-Minute Beginner Learning Path](../assets/diagrams/beginner_roadmap.svg)
 
 Ready to fine-tune models on your own wet-lab data and design real enzymes?
 

@@ -25,14 +25,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    SEQ["Single AA Sequence<br/>(No MSA Required)"] --> ESM["ESM-2 Language Backbone<br/>(Layer-Weighted Features)"]
-    ESM --> TRUNK["Folding Trunk (Recycling)<br/>Triangular Mult. Updates +<br/>Triangular Self-Attention"]
-    TRUNK --> SM["Structure Module (8× IPA)<br/>SE(3) Rigid Frames +<br/>Torsion Angle ResNet"]
-    SM --> OUT1["3D Atom37 Coordinates<br/>save_pdb() / save_mmcif()"]
-    TRUNK --> OUT2["Confidence Heads<br/>pLDDT · pTM · PAE Matrix"]
-```
+![ESMFold Architecture Diagram](../../assets/diagrams/model_esmfold.svg)
 
 ---
 

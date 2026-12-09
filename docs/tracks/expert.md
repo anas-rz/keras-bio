@@ -15,14 +15,7 @@ This track covers advanced production BioML workflows in `keras-bio`:
 
 Real wet-lab engineering optimizes **multiple competing objectives** simultaneously (e.g., catalytic activity ↑, thermostability ↑, expression ↑, sequence liabilities ↓) under a fixed synthesis budget per round:
 
-```mermaid
-flowchart LR
-    P["Target Profile<br/>EnzymeProfile / AntibodyProfile<br/>(Catalytic locks + 3D shells)"] --> G["Multi-Model Proposal<br/>LigandMPNN + ESM-2 Gibbs<br/>+ Evolutionary Crossover"]
-    G --> S["Uncertainty-Aware Surrogate<br/>FitnessSurrogateEnsemble<br/>(ESM-2 + ProtT5 + Biophysical)"]
-    S --> A["Multi-Objective Acquisition<br/>EI / UCB + Pareto Front<br/>+ Diversity Clustering"]
-    A --> L["Wet-Lab Synthesis<br/>Codon-Optimized DNA<br/>reverse_translate_to_dna()"]
-    L -->|Assay Measurements| S
-```
+![Cradle-Style Closed-Loop Protein Engineering DBTL Cycle](../assets/diagrams/expert_dbtl_loop.svg)
 
 ```python
 from keras_bio.design import (
@@ -73,13 +66,7 @@ print("Proposed DNA oligos ready for synthesis:", len(round1["dna_sequences"]))
 
 For 3D conformer scoring, quantum chemistry, and hit-to-lead medicinal chemistry, `keras_bio.molecules` combines **$E(3)$-equivariant `EGNNModel`**, **continuous-filter `SchNetModel`**, **2D `MPNNModel`**, zero-dependency **XYZ / V2000 SDF parsers**, **QED / Lipinski Ro5 / PAINS medicinal-chemistry filters**, and **`DrugDiscoveryCampaign`**:
 
-```mermaid
-flowchart LR
-    SDF["3D Conformers / Libraries<br/>XYZ · V2000 SDF · SMILES"] --> GNN["3D/2D Encoders<br/>EGNN (E(3)-equivariant)<br/>SchNet · MPNN · MolFormer"]
-    GNN --> FILT["MedChem Filters<br/>QED · Lipinski Ro5 · PAINS"]
-    FILT --> SUR["Ensemble Surrogate<br/>Potency · LogP · Clearance"]
-    SUR --> PAR["Pareto + Tanimoto Diversity<br/>Hit-to-Lead Selection"]
-```
+![3D E(3)-Equivariant Molecular GNNs & Drug Discovery DBTL](../assets/diagrams/model_gnn_dbtl.svg)
 
 ```python
 import numpy as np

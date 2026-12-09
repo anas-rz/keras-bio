@@ -18,14 +18,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    CNT["scRNA-seq Counts"] --> BIN["log1p + Quantile Binning<br/>(51 Expression Bins + &lt;cls&gt;)"]
-    BIN --> SUM["Gene ID Embedding +<br/>Continuous Value Encoder<br/>(+ Optional Batch Embedding)"]
-    SUM --> TR["12× Transformer Encoder<br/>(512d · 60,697 Genes)"]
-    TR --> EDEC["ExprDecoder + MVCDecoder<br/>(Masked Expression Imputation)"]
-    TR --> CDEC["ClsDecoder<br/>(Cell-Type Classification)"]
-```
+![scGPT Architecture Diagram](../../assets/diagrams/model_scgpt.svg)
 
 ---
 

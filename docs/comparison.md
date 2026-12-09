@@ -6,23 +6,7 @@ Choosing a BioML stack is a multi-year engineering decision. Most existing tools
 
 ## The Contrast: Fragmented BioML vs. Unified Keras-Bio
 
-```mermaid
-flowchart LR
-    subgraph OLD["Traditional Fragmented Stack (6+ Repos)"]
-        R1["fair-esm (PyTorch)"]
-        R2["LigandMPNN scripts (PyTorch)"]
-        R3["DeepChem (TF/Torch/RDKit)"]
-        R4["HyenaDNA (FlashAttn/CUDA)"]
-        R5["scGPT / Geneformer (Custom Forks)"]
-        R6["Custom glue scripts + glue envs"]
-        R1 & R2 & R3 & R4 & R5 --> R6
-    end
-
-    subgraph NEW["Keras-Bio (One Unified Stack)"]
-        KB["keras-bio<br/>14 Model Families · 21+ Native HF Weights<br/>Zero-Dep PDB/mmCIF/SDF · Native LoRA · Hub Push/Pull · DBTL"]
-        KB --> B["JAX · PyTorch · TensorFlow"]
-    end
-```
+![Fragmented BioML Stack vs. Unified Keras-Bio](assets/diagrams/industry_contrast.svg)
 
 ---
 

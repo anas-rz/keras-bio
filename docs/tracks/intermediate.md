@@ -13,21 +13,7 @@ Now that you can run pretrained models out of the box, this guide takes you thro
 
 ## Workflow Map
 
-```mermaid
-flowchart TB
-    HUB["Pull Pretrained Backbone<br/>anasrz/keras-bio-*"] --> TASK{"Choose Workflow"}
-
-    TASK -->|Assay Data| LORA["1. Enable Native Keras 3 LoRA<br/>enable_lora(rank=8, modules_to_save=['classifier'])"]
-    LORA --> FIT["2. Standard model.fit(...)<br/>(TF · PyTorch · JAX)"]
-    FIT --> PUSH["3. Push 2 MB Adapter to Your HF Repo<br/>push_to_hub('you/my-lora', adapter_only=True)"]
-
-    TASK -->|3D Enzyme Complex| CIF["1. Parse .cif / .pdb + HETATM Ligands<br/>parse_structure_with_ligands('3HTB.cif')"]
-    CIF --> LMPNN["2. LigandMPNN Sequence Design<br/>design_from_structure(fixed_positions=...)"]
-    LMPNN --> RANK["3. Filter Developability &amp; Rank with ESM-2 PLL"]
-
-    TASK -->|Single-Cell Counts| SC["1. Rank-Encode Cells (Geneformer)<br/>or Expression-Encode (scGPT)"]
-    SC --> KO["2. In Silico Gene Knockout &amp; Cell Clustering"]
-```
+![Three High-Leverage Applied BioML Workflows](../assets/diagrams/intermediate_workflows.svg)
 
 ---
 

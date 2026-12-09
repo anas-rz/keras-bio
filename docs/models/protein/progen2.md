@@ -11,13 +11,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    P["N-Term Prompt<br/>'1MKT...'"] --> TOK["ProGen2Tokenizer<br/>32-Token AA Vocab"]
-    TOK --> BLK["N× Parallel GPT-J Blocks<br/>LayerNorm → [Causal Attn (Partial RoPE) + MLP]"]
-    BLK --> HEAD["Final LayerNorm → LM Head"]
-    HEAD --> OUT["Autoregressive Next-AA Sampling<br/>(Top-p / Temp) &amp; Perplexity Scoring"]
-```
+![ProGen2 Architecture Diagram](../../assets/diagrams/model_progen2.svg)
 
 ---
 

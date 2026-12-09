@@ -16,14 +16,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    DNA["Ultra-Long DNA<br/>(1k → 1M Base Pairs)"] --> TOK["Single-Nucleotide Tokenizer<br/>A · C · G · T · N"]
-    TOK --> PROJ["Short Depthwise Conv1D<br/>(v, x1, x2 Projections)"]
-    PROJ --> FFT["Implicit Long Filter MLP<br/>+ O(L log L) FFT Convolution"]
-    FFT --> GATE["Multiplicative Data Gating<br/>+ Residual MLP"]
-    GATE --> OUT["Single-Nucleotide Embeddings<br/>/ Causal LM / Sequence Classifier"]
-```
+![HyenaDNA Architecture Diagram](../../assets/diagrams/model_hyenadna.svg)
 
 ---
 

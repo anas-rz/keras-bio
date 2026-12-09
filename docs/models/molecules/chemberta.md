@@ -21,14 +21,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart LR
-    SM["SMILES String<br/>'CC(=O)Oc1ccccc1C(=O)O'"] --> TOK["ChemBERTaTokenizer<br/>Regex / HF-Compat / Byte-BPE"]
-    TOK --> ROB["RoBERTa Transformer Encoder<br/>Multi-Head Attention + GELU FFN"]
-    ROB --> H1["MLM Head<br/>(SMILES Infilling)"]
-    ROB --> H2["199-Task MTR Head<br/>(Physicochemical Properties)"]
-    ROB --> H3["ADMET Classifier + LoRA"]
-```
+![ChemBERTa Architecture Diagram](../../assets/diagrams/model_chemberta.svg)
 
 ---
 
