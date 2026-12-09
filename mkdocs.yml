@@ -98,6 +98,7 @@ nav:
       - HyenaDNA: models/dna/hyenadna.md
   - Molecular Models:
       - ChemBERTa: models/molecules/chemberta.md
+      - MolFormer: models/molecules/molformer.md
   - 3D Structure Models:
       - ESMFold: models/structure/esmfold.md
   - Protein Design:
