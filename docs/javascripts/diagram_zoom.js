@@ -144,7 +144,7 @@
   }
 
   function enhanceDiagrams() {
-    const imgs = document.querySelectorAll('.md-typeset img[src$=".svg"]');
+    const imgs = document.querySelectorAll('.md-typeset img[src*="diagrams/"]');
     imgs.forEach(function (img) {
       if (img.dataset.kbZoomBound === "1") return;
       img.dataset.kbZoomBound = "1";

@@ -32,13 +32,12 @@ If you have ever tried combining **ESM-2**, **LigandMPNN**, **ESMFold**, **ChemB
 - **No path from model inference to wet-lab decisions** — you still have to hand-roll mmCIF/SDF parsers, LoRA fine-tuning, developability filters, surrogate ensembles, and Pareto lead selection.
 
 <div class="value-box">
-<strong>The Keras-Bio Value Equation</strong><br><br>
-Every design choice in <code>keras-bio</code> maximizes your scientific outcome while crushing setup time and engineering friction to zero:
+<strong>One unified stack, built for real wet-lab and research workflows</strong><br><br>
 <ul>
-  <li><strong>Dream Outcome:</strong> One cohesive multi-modal BioML stack spanning <strong>Proteins → DNA → 3D Structure → Enzyme/Ligand Design → Small Molecules → Single-Cell Omics</strong>, complete with closed-loop DBTL optimization.</li>
-  <li><strong>Verified Certainty (Authority &amp; Proof):</strong> Every ported architecture is numerically tested in CI against the original peer-reviewed weights from <em>Meta AI, Baker Lab/IPD, Rostlab, IBM Research, DeepChem, Broad/Harvard, and Stanford</em> — down to <code>1.36e-5</code> on real RCSB crystal structures and <code>0.9976</code> PBMC clustering cosine similarity.</li>
-  <li><strong>Zero Time Delay:</strong> Native backend-agnostic Keras 3 weights are already hosted at <code>huggingface.co/anasrz/keras-bio-*</code>. Pass <code>pretrained=True</code> and get real predictions in <strong>3 lines of code</strong>.</li>
-  <li><strong>Zero Effort &amp; Zero Lock-In:</strong> Pure <code>keras</code> + <code>numpy</code> core. Built-in <code>enable_lora()</code>, <code>push_to_hub()</code>, PDB/mmCIF/SDF/XYZ I/O, and runnable Colab notebooks on every page — switch between <strong>JAX, PyTorch, and TensorFlow</strong> with one env variable.</li>
+  <li><strong>Every major biological modality, one API:</strong> Go from <strong>Proteins → DNA → 3D Structures → Enzyme &amp; Ligand Design → Small Molecules → Single-Cell Omics</strong> and closed-loop DBTL campaigns without switching frameworks or repos.</li>
+  <li><strong>Proven numerical fidelity:</strong> Every model is verified in CI against its official published checkpoints from <em>Meta AI, Baker Lab / IPD, Rostlab, IBM Research, DeepChem, Broad / Harvard, and Stanford</em> — down to <code>1.36e-5</code> float32 max diff on RCSB crystal structures and <code>0.9976</code> PBMC clustering similarity.</li>
+  <li><strong>First result in 3 lines:</strong> All 22 native Keras 3 checkpoints are already converted and hosted at <code>huggingface.co/anasrz/keras-bio-*</code>. Pass <code>pretrained=True</code> — no PyTorch conversion scripts, no broken forks.</li>
+  <li><strong>Zero dependency hell, zero lock-in:</strong> Pure <code>keras</code> + <code>numpy</code> core with built-in <code>enable_lora()</code>, <code>push_to_hub()</code>, PDB/mmCIF/SDF/XYZ parsers, and free Colab notebooks — switch between <strong>JAX, PyTorch, and TensorFlow</strong> with one environment variable.</li>
 </ul>
 </div>
 
