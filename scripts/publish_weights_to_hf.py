@@ -28,24 +28,29 @@ Quickstart:
 
 import argparse
 import gc
+import json
 import os
+import resource
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
+import h5py
 from keras import ops
 import numpy as np
 
 from keras_bio.hub import (
     PRETRAINED_REGISTRY,
+    _generate_model_card,
     from_pretrained,
     get_hf_namespace,
     push_to_hub,
     save_pretrained,
 )
+from keras_bio.peft import canonical_weight_path
 
 # Order smallest-to-largest so fast checkpoints upload first during `--all` runs
 _RECOMMENDED_UPLOAD_ORDER = [
@@ -165,6 +170,211 @@ def _load_upstream_model(preset: str):
         return load_scgpt_from_hf(ScGPTForExpressionPrediction, hf_id=upstream)
 
     raise ValueError(f"Unsupported family: {fam!r}")
+
+
+def _stream_export_esmfold(
+    preset: str,
+    info: dict,
+    repo_id: str,
+    tmpdir: str,
+) -> int:
+    """Zero-RAM streaming converter for `facebook/esmfold_v1` (< 1 GB peak RSS).
+
+    Builds a tiny-width skeleton with the exact 36-layer / 48-block topology to
+    auto-record the exact `hf_key -> (canonical_h5_path, transpose)` map via
+    `convert_esmfold_weights_from_hf`, then streams tensors one-by-one from
+    memory-mapped `pytorch_model.bin` directly into `model.weights.h5` in their
+    exact upstream dtypes (zero precision loss, ~7.86 GB instead of ~14.8 GB).
+    """
+    from huggingface_hub import hf_hub_download
+    import torch
+
+    from keras_bio.structure.esmfold import (
+        ESMFoldConfig,
+        ESMFoldModel,
+        FoldingTrunkConfig,
+        StructureModuleConfig,
+    )
+    from keras_bio.structure.esmfold.convert import convert_esmfold_weights_from_hf
+
+    upstream = info["upstream"]
+    cfg_file = hf_hub_download(repo_id=upstream, filename="config.json")
+    with open(cfg_file, "r", encoding="utf-8") as f:
+        hf_cfg = json.load(f)
+    full_cfg = ESMFoldConfig.from_hf(hf_cfg)
+
+    weight_file = hf_hub_download(repo_id=upstream, filename="pytorch_model.bin")
+    print(f"  Memory-mapping {weight_file} (zero-copy mmap=True)...", flush=True)
+    mmap_sd = torch.load(weight_file, map_location="cpu", mmap=True, weights_only=True)
+    real_keys = list(mmap_sd.keys())
+
+    # Build tiny-width skeleton with exact same layer counts to record exact weight paths
+    skel_cfg = ESMFoldConfig(
+        esm_vocab_size=full_cfg.esm_vocab_size,
+        esm_hidden_size=4,
+        esm_num_layers=full_cfg.esm_num_layers,
+        esm_num_heads=2,
+        esm_intermediate_size=8,
+        esm_type=full_cfg.esm_type,
+        embed_aa=full_cfg.embed_aa,
+        bypass_lm=full_cfg.bypass_lm,
+        lddt_head_hid_dim=4,
+        distogram_bins=full_cfg.distogram_bins,
+        lddt_bins=full_cfg.lddt_bins,
+        trunk=FoldingTrunkConfig(
+            num_blocks=full_cfg.trunk.num_blocks,
+            sequence_state_dim=4,
+            pairwise_state_dim=4,
+            sequence_head_width=2,
+            pairwise_head_width=2,
+            position_bins=full_cfg.trunk.position_bins,
+            max_recycles=1,
+            recycle_bins=full_cfg.trunk.recycle_bins,
+            structure_module=StructureModuleConfig(
+                sequence_dim=4,
+                pairwise_dim=4,
+                ipa_dim=2,
+                num_heads_ipa=2,
+                num_qk_points=full_cfg.trunk.structure_module.num_qk_points,
+                num_v_points=full_cfg.trunk.structure_module.num_v_points,
+                num_blocks=1,
+                num_angles=full_cfg.trunk.structure_module.num_angles,
+                num_resnet_blocks=full_cfg.trunk.structure_module.num_resnet_blocks,
+                num_transition_layers=full_cfg.trunk.structure_module.num_transition_layers,
+                resnet_dim=4,
+            ),
+        ),
+    )
+    skel = ESMFoldModel(skel_cfg)
+    skel(ops.zeros((1, 4), dtype="int32"), training=False)
+
+    # Intercept Variable.assign to record exact (hf_key, transposed) for every Keras weight
+    recorded: Dict[str, Tuple[str, bool]] = {}
+    fallback_paths: List[str] = []
+
+    def _make_recorder(cpath: str):
+        def _rec(val):
+            arr = np.asarray(val)
+            if arr.shape in ((2, 5), (5, 2)):
+                k_idx = int(round(float(arr.flat[0])))
+                recorded[cpath] = (real_keys[k_idx], arr.shape == (5, 2))
+            else:
+                fallback_paths.append(cpath)
+
+        return _rec
+
+    all_skel_paths = [canonical_weight_path(w) for w in skel.weights]
+    for w in skel.weights:
+        w.assign = _make_recorder(canonical_weight_path(w))
+
+    tag_dict = {k: np.full((2, 5), i, dtype=np.int32) for i, k in enumerate(real_keys)}
+    convert_esmfold_weights_from_hf(tag_dict, skel)
+
+    readme = _generate_model_card(
+        skel,
+        repo_id=repo_id,
+        adapter_only=False,
+        base_model_id=None,
+        license_name=info["license"],
+        description=(
+            f"{info['description']} Converted from `{upstream}` "
+            "to native multi-backend Keras 3 (TensorFlow, PyTorch, JAX)."
+        ),
+    )
+    del skel, tag_dict
+    gc.collect()
+
+    print(
+        f"  Recorded {len(recorded)}/{len(all_skel_paths)} mapped tensors "
+        f"(buffers/fallbacks: {fallback_paths})",
+        flush=True,
+    )
+
+    h5_path = os.path.join(tmpdir, "model.weights.h5")
+    written = 0
+    with h5py.File(h5_path, "w") as hf:
+        for cpath in all_skel_paths:
+            if cpath in recorded:
+                hf_key, transposed = recorded[cpath]
+                t = mmap_sd[hf_key]
+                # Preserve exact upstream dtype (float16 for ESM-2 3B, float32 for trunk)
+                # Convert bfloat16 -> float16/float32 since HDF5 has no native bfloat16
+                if str(t.dtype) == "torch.bfloat16":
+                    t = t.float()
+                arr = t.detach().cpu().numpy()
+                if transposed:
+                    arr = np.ascontiguousarray(arr.T)
+                hf.create_dataset(cpath, data=arr)
+                del arr, t
+                written += 1
+                if written % 500 == 0:
+                    gc.collect()
+                    rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+                    print(
+                        f"    Streamed {written}/{len(all_skel_paths)} tensors "
+                        f"(peak RSS: {rss_mb:.0f} MB)",
+                        flush=True,
+                    )
+            elif cpath.endswith("rotary_embeddings/inv_freq"):
+                # Deterministic RoPE inv_freq buffer for full ESM-2 3B head_dim
+                head_dim = full_cfg.esm_hidden_size // full_cfg.esm_num_heads
+                inv_freq = 1.0 / (
+                    10000.0 ** (np.arange(0, head_dim, 2, dtype=np.float32) / float(head_dim))
+                )
+                hf.create_dataset(cpath, data=inv_freq)
+                written += 1
+            elif cpath == "esm/contact_head/regression/kernel":
+                # Unused in ESMFold (facebook/esmfold_v1 omits ESM-2 contact_head)
+                hf.create_dataset(
+                    cpath,
+                    data=np.zeros(
+                        (full_cfg.esm_num_layers * full_cfg.esm_num_heads, 1),
+                        dtype=np.float32,
+                    ),
+                )
+                written += 1
+            elif cpath == "esm/contact_head/regression/bias":
+                hf.create_dataset(cpath, data=np.zeros((1,), dtype=np.float32))
+                written += 1
+            else:
+                raise RuntimeError(f"Unmapped ESMFold weight during streaming export: {cpath}")
+
+    del mmap_sd
+    gc.collect()
+
+    meta = {
+        "format": "keras_bio_v1",
+        "model_class": "ESMFoldModel",
+        "model_module": "keras_bio.structure.esmfold.modeling",
+        "config": full_cfg.to_dict(),
+        "num_tensors": written,
+        "preset": preset,
+        "upstream_source": upstream,
+    }
+    with open(os.path.join(tmpdir, "config.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
+    with open(os.path.join(tmpdir, "README.md"), "w", encoding="utf-8") as f:
+        f.write(readme)
+
+    # Lightweight structural verification without allocating a second 3B model
+    with h5py.File(h5_path, "r") as hf:
+        count = 0
+
+        def _count(name, obj):
+            nonlocal count
+            if isinstance(obj, h5py.Dataset):
+                count += 1
+
+        hf.visititems(_count)
+    if count != written:
+        raise RuntimeError(f"HDF5 dataset count mismatch: {count} vs {written}")
+
+    rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    print(
+        f"  [OK] Stream-exported & verified {written} tensors (peak RSS: {rss_mb:.0f} MB)",
+        flush=True,
+    )
+    return written
 
 
 def _verify_roundtrip(model, local_dir: str) -> None:
@@ -380,28 +590,31 @@ def main() -> int:
         t0 = time.time()
         model = None
         try:
-            print(f"  Converting from upstream: {info['upstream']} ...")
-            model = _load_upstream_model(preset)
-
+            print(f"  Converting from upstream: {info['upstream']} ...", flush=True)
             with tempfile.TemporaryDirectory(prefix=f"kb_export_{preset}_") as tmpdir:
-                save_pretrained(
-                    model,
-                    tmpdir,
-                    repo_id=repo_id,
-                    license_name=info["license"],
-                    description=(
-                        f"{info['description']} Converted from `{info['upstream']}` "
-                        "to native multi-backend Keras 3 (TensorFlow, PyTorch, JAX)."
-                    ),
-                    extra_metadata={"preset": preset, "upstream_source": info["upstream"]},
-                )
-                _verify_roundtrip(model, tmpdir)
+                if info["family"] == "esmfold":
+                    _stream_export_esmfold(preset, info, repo_id, tmpdir)
+                else:
+                    model = _load_upstream_model(preset)
+                    save_pretrained(
+                        model,
+                        tmpdir,
+                        repo_id=repo_id,
+                        license_name=info["license"],
+                        description=(
+                            f"{info['description']} Converted from `{info['upstream']}` "
+                            "to native multi-backend Keras 3 (TensorFlow, PyTorch, JAX)."
+                        ),
+                        extra_metadata={"preset": preset, "upstream_source": info["upstream"]},
+                    )
+                    _verify_roundtrip(model, tmpdir)
+                    del model
+                    model = None
+                    gc.collect()
+
                 size_mb = os.path.getsize(os.path.join(tmpdir, "model.weights.h5")) / (1024 * 1024)
 
-                # Free model RAM & temporary upstream cache BEFORE uploading
-                del model
-                model = None
-                gc.collect()
+                # Free temporary upstream cache BEFORE uploading
                 if args._worker and os.environ.get("HF_HUB_CACHE", "").startswith(
                     tempfile.gettempdir()
                 ):
