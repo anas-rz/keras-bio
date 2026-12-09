@@ -96,3 +96,54 @@
         )
     )
     ```
+
+---
+
+## Multi-Round DBTL Protein Engineering Campaigns (Enzymes, Antibodies & General Proteins)
+
+For iterative wet-lab–in-the-loop optimization (Design → Build → Test → Learn), use `ProteinEngineeringCampaign` with protein-class profiles (`EnzymeProfile`, `AntibodyProfile`, `BinderProfile`, `GeneralProteinProfile`):
+
+```python
+from keras_bio.design import (
+    CampaignConfig,
+    EnzymeProfile,
+    ObjectiveSpec,
+    ProteinEngineeringCampaign,
+    load_protein_mpnn_from_pt,
+)
+from keras_bio.protein.esm2 import ESM2ForMaskedLM, load_esm2_from_hf
+
+# 1. Lock catalytic residues & detect 3D active-site shells automatically from PDB
+profile = EnzymeProfile.from_pdb(
+    "2LZM.pdb",
+    catalytic_residues_1based=[11, 20],  # T4 Lysozyme Glu11 / Asp20
+    engineering_goal="activity",
+    max_mutations=4,
+    omit_aas="XC",
+)
+
+# 2. Configure multi-objective campaign with diverse models
+campaign = ProteinEngineeringCampaign(
+    profile=profile,
+    config=CampaignConfig(
+        objectives=[
+            ObjectiveSpec("catalytic_activity", "maximize"),
+            ObjectiveSpec("thermostability", "maximize", threshold=62.0),
+        ],
+        library_size=24,
+        acquisition_strategy="ucb",
+        dna_host="ecoli",
+    ),
+    esm2_model=load_esm2_from_hf(ESM2ForMaskedLM, "facebook/esm2_t6_8M_UR50D"),
+    mpnn_model=load_protein_mpnn_from_pt("v_48_020"),
+)
+
+# 3. Round 0: Zero-shot multi-model diverse lead generation
+round0 = campaign.design_round(round_id=0)
+campaign.export_round(round0, "round0_plate/")
+
+# 4. Ingest wet-lab assay results & run Round 1 active-learning optimization
+campaign.load_assay_csv("round0_wetlab_assays.csv", round_id=0)
+round1 = campaign.design_round(round_id=1)
+campaign.export_round(round1, "round1_plate/")
+```

@@ -1,18 +1,40 @@
-"""End-to-end protein design models, scoring, filters, samplers, validation, and pipeline."""
+"""End-to-end protein design & Cradle-style DBTL protein engineering suite."""
 
 from keras_bio.design import (
+    campaign,
     frame_diffusion,
+    lead_gen,
     pipeline,
+    profiles,
     protein_mpnn,
     samplers,
     scoring,
+    surrogate,
     validation,
 )
+from keras_bio.design.campaign import CampaignConfig, ProteinEngineeringCampaign
 from keras_bio.design.frame_diffusion import (
     FrameDiffusionConfig,
     SE3FrameDiffusionModel,
 )
+from keras_bio.design.lead_gen import (
+    compute_pareto_ranks,
+    evolutionary_optimize_sequences,
+    propose_candidates_multi_model,
+    reverse_translate_to_dna,
+    select_pareto_diverse_library,
+)
 from keras_bio.design.pipeline import PipelineConfig, ProteinDesignPipeline
+from keras_bio.design.profiles import (
+    AntibodyProfile,
+    BinderProfile,
+    EnzymeProfile,
+    GeneralProteinProfile,
+    ProteinEngineeringProfile,
+    classify_buried_surface_residues,
+    find_shell_residues,
+    scan_sequence_liabilities,
+)
 from keras_bio.design.protein_mpnn import (
     ProteinMPNNConfig,
     ProteinMPNNModel,
@@ -27,6 +49,12 @@ from keras_bio.design.scoring import (
     filter_developability,
     score_mutations_esm2,
 )
+from keras_bio.design.surrogate import (
+    FitnessSurrogateEnsemble,
+    MultiModelSequenceFeaturizer,
+    MultiObjectiveSurrogateMember,
+    ObjectiveSpec,
+)
 from keras_bio.design.validation import (
     select_diverse_candidates,
     validate_complex_binders,
@@ -34,17 +62,24 @@ from keras_bio.design.validation import (
 )
 
 __all__ = [
+    # Submodules
     "protein_mpnn",
     "frame_diffusion",
     "scoring",
     "samplers",
     "validation",
     "pipeline",
+    "profiles",
+    "surrogate",
+    "lead_gen",
+    "campaign",
+    # Inverse folding & backbone generation
     "ProteinMPNNConfig",
     "ProteinMPNNModel",
     "load_protein_mpnn_from_pt",
     "FrameDiffusionConfig",
     "SE3FrameDiffusionModel",
+    # Scoring, samplers, validation, pipeline
     "compute_biophysical_properties",
     "filter_developability",
     "compute_esm2_pll",
@@ -58,4 +93,24 @@ __all__ = [
     "select_diverse_candidates",
     "PipelineConfig",
     "ProteinDesignPipeline",
+    # Cradle-style DBTL protein engineering (enzymes, antibodies, binders, general)
+    "scan_sequence_liabilities",
+    "find_shell_residues",
+    "classify_buried_surface_residues",
+    "ProteinEngineeringProfile",
+    "EnzymeProfile",
+    "AntibodyProfile",
+    "BinderProfile",
+    "GeneralProteinProfile",
+    "ObjectiveSpec",
+    "MultiModelSequenceFeaturizer",
+    "MultiObjectiveSurrogateMember",
+    "FitnessSurrogateEnsemble",
+    "reverse_translate_to_dna",
+    "compute_pareto_ranks",
+    "propose_candidates_multi_model",
+    "evolutionary_optimize_sequences",
+    "select_pareto_diverse_library",
+    "CampaignConfig",
+    "ProteinEngineeringCampaign",
 ]

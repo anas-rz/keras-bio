@@ -57,3 +57,31 @@
 ::: keras_bio.design.validation.validate_complex_binders
     options:
       show_root_heading: true
+
+---
+
+## Multi-Round DBTL Campaigns, Profiles & Surrogates
+
+::: keras_bio.design.profiles.EnzymeProfile
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.profiles.AntibodyProfile
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.profiles.scan_sequence_liabilities
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.surrogate.FitnessSurrogateEnsemble
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.campaign.CampaignConfig
+    options:
+      show_root_heading: true
+
+::: keras_bio.design.campaign.ProteinEngineeringCampaign
+    options:
+      show_root_heading: true

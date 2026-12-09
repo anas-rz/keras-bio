@@ -92,4 +92,5 @@ jobs:
           python examples/protein_mpnn_quickstart.py
           python examples/protein_design_quickstart.py
           python examples/progen2_quickstart.py
+          python examples/enzyme_engineering_campaign.py
 
