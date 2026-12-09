@@ -1,6 +1,6 @@
-"""Molecular and small-molecule foundation models in Keras 3."""
+"""Molecular and small-molecule foundation models, 3D/2D GNNs, and drug-discovery DBTL in Keras 3."""
 
-from keras_bio.molecules import chemberta, molformer
+from keras_bio.molecules import chemberta, discovery, featurizer, gnn, molformer
 from keras_bio.molecules.chemberta import (
     CHEMBERTA_PRESETS,
     ChemBERTaConfig,
@@ -11,6 +11,45 @@ from keras_bio.molecules.chemberta import (
     ChemBERTaTokenizer,
     convert_chemberta_weights_from_hf,
     load_chemberta_from_hf,
+)
+from keras_bio.molecules.discovery import (
+    DrugCampaignConfig,
+    DrugDiscoveryCampaign,
+    DrugDiscoveryProfile,
+    DrugObjectiveSpec,
+    MolecularSurrogateEnsemble,
+    MultiModalMoleculeFeaturizer,
+    propose_analog_candidates,
+    select_diverse_drug_library,
+)
+from keras_bio.molecules.featurizer import (
+    ATOM_FEATURE_DIM,
+    EDGE_FEATURE_DIM,
+    MolecularGraph,
+    check_lipinski_ro5,
+    collate_molecular_graphs,
+    compute_molecular_properties,
+    compute_morgan_fingerprint,
+    is_valid_smiles,
+    parse_sdf,
+    parse_xyz,
+    save_sdf,
+    save_xyz,
+    scan_structural_alerts,
+    smiles_to_graph,
+    tanimoto_similarity,
+)
+from keras_bio.molecules.gnn import (
+    EGNNConfig,
+    EGNNLayer,
+    EGNNModel,
+    GaussianRadialBasis,
+    MPNNConfig,
+    MPNNLayer,
+    MPNNModel,
+    SchNetConfig,
+    SchNetInteractionBlock,
+    SchNetModel,
 )
 from keras_bio.molecules.molformer import (
     MOLFORMER_PRESETS,
@@ -26,6 +65,9 @@ from keras_bio.molecules.molformer import (
 __all__ = [
     "chemberta",
     "molformer",
+    "featurizer",
+    "gnn",
+    "discovery",
     "CHEMBERTA_PRESETS",
     "ChemBERTaConfig",
     "ChemBERTaTokenizer",
@@ -43,4 +85,37 @@ __all__ = [
     "MolFormerForSequenceClassification",
     "convert_molformer_weights_from_hf",
     "load_molformer_from_hf",
+    "ATOM_FEATURE_DIM",
+    "EDGE_FEATURE_DIM",
+    "MolecularGraph",
+    "smiles_to_graph",
+    "is_valid_smiles",
+    "parse_xyz",
+    "save_xyz",
+    "parse_sdf",
+    "save_sdf",
+    "collate_molecular_graphs",
+    "compute_molecular_properties",
+    "check_lipinski_ro5",
+    "scan_structural_alerts",
+    "compute_morgan_fingerprint",
+    "tanimoto_similarity",
+    "EGNNConfig",
+    "SchNetConfig",
+    "MPNNConfig",
+    "GaussianRadialBasis",
+    "EGNNLayer",
+    "SchNetInteractionBlock",
+    "MPNNLayer",
+    "EGNNModel",
+    "SchNetModel",
+    "MPNNModel",
+    "DrugObjectiveSpec",
+    "MolecularSurrogateEnsemble",
+    "DrugDiscoveryProfile",
+    "MultiModalMoleculeFeaturizer",
+    "propose_analog_candidates",
+    "select_diverse_drug_library",
+    "DrugCampaignConfig",
+    "DrugDiscoveryCampaign",
 ]

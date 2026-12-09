@@ -99,6 +99,7 @@ nav:
   - Molecular Models:
       - ChemBERTa: models/molecules/chemberta.md
       - MolFormer: models/molecules/molformer.md
+      - 3D/2D GNNs & Drug Discovery DBTL: models/molecules/gnn_and_dbtl.md
   - 3D Structure Models:
       - ESMFold: models/structure/esmfold.md
   - Protein Design:

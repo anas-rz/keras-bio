@@ -95,4 +95,5 @@ jobs:
           python examples/enzyme_engineering_campaign.py
           python examples/chemberta_quickstart.py
           python examples/molformer_quickstart.py
+          python examples/drug_discovery_campaign.py
 

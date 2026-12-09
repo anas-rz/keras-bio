@@ -95,12 +95,16 @@ class ChemBERTaModel(keras.Model):
         )
 
     def build(self, input_shape: Any) -> None:
+        if self.built:
+            return
         ids_shape = _extract_ids_shape(input_shape)
-        self.embeddings.build(ids_shape)
+        if not self.embeddings.built:
+            self.embeddings.build(ids_shape)
         embed_shape = (*ids_shape, self.config.hidden_size)
         for layer in self.encoder_layers:
-            layer.build(embed_shape)
-        if self.pooler is not None:
+            if not layer.built:
+                layer.build(embed_shape)
+        if self.pooler is not None and not self.pooler.built:
             self.pooler.build(embed_shape)
         super().build(input_shape)
 
@@ -286,10 +290,14 @@ class ChemBERTaForMaskedLM(keras.Model):
         self.lm_head = ChemBERTaLMHead(config, name="lm_head")
 
     def build(self, input_shape: Any) -> None:
+        if self.built:
+            return
         ids_shape = _extract_ids_shape(input_shape)
-        self.roberta.build(ids_shape)
+        if not self.roberta.built:
+            self.roberta.build(ids_shape)
         embed_shape = (*ids_shape, self.config.hidden_size)
-        self.lm_head.build(embed_shape)
+        if not self.lm_head.built:
+            self.lm_head.build(embed_shape)
         super().build(input_shape)
 
     def call(
@@ -436,10 +444,14 @@ class ChemBERTaForSequenceClassification(keras.Model):
         self.classifier = ChemBERTaClassificationHead(config, name="classifier")
 
     def build(self, input_shape: Any) -> None:
+        if self.built:
+            return
         ids_shape = _extract_ids_shape(input_shape)
-        self.roberta.build(ids_shape)
+        if not self.roberta.built:
+            self.roberta.build(ids_shape)
         embed_shape = (*ids_shape, self.config.hidden_size)
-        self.classifier.build(embed_shape)
+        if not self.classifier.built:
+            self.classifier.build(embed_shape)
         super().build(input_shape)
 
     def call(
@@ -518,10 +530,14 @@ class ChemBERTaForMultiTaskRegression(keras.Model):
         self.regression = ChemBERTaRegressionHead(config, name="regression")
 
     def build(self, input_shape: Any) -> None:
+        if self.built:
+            return
         ids_shape = _extract_ids_shape(input_shape)
-        self.roberta.build(ids_shape)
+        if not self.roberta.built:
+            self.roberta.build(ids_shape)
         embed_shape = (*ids_shape, self.config.hidden_size)
-        self.regression.build(embed_shape)
+        if not self.regression.built:
+            self.regression.build(embed_shape)
         super().build(input_shape)
 
     def call(
