@@ -147,15 +147,15 @@ def _svg_header(width: int, height: int, title: str, subtitle: str, badge: str =
     </marker>
   </defs>
   <style>
-    .title {{ font: 700 18px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }}
-    .subtitle {{ font: 400 12px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }}
-    .badge {{ font: 700 10px "JetBrains Mono", ui-monospace, monospace; fill: #ffffff; letter-spacing: 0.07em; }}
-    .sec {{ font: 700 10px "JetBrains Mono", ui-monospace, monospace; fill: #94a3b8; letter-spacing: 0.09em; }}
-    .ctitle {{ font: 700 13px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f1f5f9; }}
-    .ctitle-sm {{ font: 700 12px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f1f5f9; }}
-    .csub {{ font: 400 10.8px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }}
-    .mono {{ font: 600 10px "JetBrains Mono", ui-monospace, monospace; }}
-    .edge-lbl {{ font: 600 9.8px "JetBrains Mono", ui-monospace, monospace; fill: #e2e8f0; }}
+    .title {{ font: 700 19px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }}
+    .subtitle {{ font: 400 12.5px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }}
+    .badge {{ font: 700 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #ffffff; letter-spacing: 0.07em; }}
+    .sec {{ font: 700 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #cbd5e1; letter-spacing: 0.09em; }}
+    .ctitle {{ font: 700 13.5px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }}
+    .ctitle-sm {{ font: 700 12.5px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }}
+    .csub {{ font: 400 11.4px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }}
+    .mono {{ font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; }}
+    .edge-lbl {{ font: 600 10.2px "JetBrains Mono", ui-monospace, monospace; fill: #f1f5f9; }}
   </style>
 
   <!-- Canvas -->
