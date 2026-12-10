@@ -91,7 +91,7 @@ nav:
   - Getting Started:
       - Installation: getting-started/installation.md
       - Multi-Backend Guide: getting-started/backends.md
-      - Free 50-Page BioML PDF Guide: guides/bioml_ebook.md
+      - Free 8-Page BioML PDF Guide: guides/bioml_ebook.md
       - Beginner Track (0 → First Result): tracks/beginner.md
       - Intermediate Track (LoRA, Hub & Design): tracks/intermediate.md
       - Expert Track (DBTL, 3D GNNs & Custom Models): tracks/expert.md
